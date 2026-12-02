@@ -1,0 +1,94 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "recursion_dynamics_summary": {
+    "smooth_rc": {
+      "dyn_class": "smooth",
+      "host_rmse": 0.29983,
+      "ar2_rmse": 0.05267,
+      "hold_rmse": 0.3667,
+      "gated_rmse": 0.05267
+    },
+    "oscillatory_duffing": {
+      "dyn_class": "oscillatory",
+      "host_rmse": 4.4482,
+      "ar2_rmse": 0.26394,
+      "hold_rmse": 0.73858,
+      "gated_rmse": 0.26394
+    },
+    "plastic_hebbian_trace": {
+      "dyn_class": "plastic",
+      "host_rmse": 2.52808,
+      "ar2_rmse": 0.1148,
+      "hold_rmse": 0.44858,
+      "gated_rmse": 0.1148
+    },
+    "discontinuous_schmitt_relay": {
+      "dyn_class": "discontinuous",
+      "host_rmse": 3.47724,
+      "ar2_rmse": 1.09182,
+      "hold_rmse": 1.76592,
+      "gated_rmse": 1.39951
+    },
+    "spiking_lif_neuron": {
+      "dyn_class": "spiking",
+      "host_rmse": 4.85814,
+      "ar2_rmse": 0.5986,
+      "hold_rmse": 0.84828,
+      "gated_rmse": 0.5986
+    }
+  },
+  "oneiris_navigation_summary": {
+    "reactive_no_imagination": -0.99322,
+    "ungated_imagination_h3": -5.54815,
+    "uncertainty_gated_oneiris_h3": -1.20121
+  },
+  "oneiris_navigation_contrasts": {
+    "gated_minus_ungated_imagination": {
+      "n_seeds": 8,
+      "treatment_mean": -1.20121,
+      "treatment_sd": 0.25791,
+      "control_mean": -5.54815,
+      "control_sd": 1.60699,
+      "mean_diff": 4.34694,
+      "sd_diff": 1.6635,
+      "ci95_low": 3.2124,
+      "ci95_high": 5.3326,
+      "hedges_gz": 2.3228,
+      "permutation_p": 0.007812,
+      "wilcoxon_p": 0.007812,
+      "wins_ties_losses": [
+        8,
+        0,
+        0
+      ]
+    },
+    "gated_minus_reactive": {
+      "n_seeds": 8,
+      "treatment_mean": -1.20121,
+      "treatment_sd": 0.25791,
+      "control_mean": -0.99322,
+      "control_sd": 0.38549,
+      "mean_diff": -0.20799,
+      "sd_diff": 0.48562,
+      "ci95_low": -0.53677,
+      "ci95_high": 0.08716,
+      "hedges_gz": -0.3807,
+      "permutation_p": 0.28125,
+      "wilcoxon_p": 0.3125,
+      "wins_ties_losses": [
+        3,
+        0,
+        5
+      ]
+    }
+  }
+}

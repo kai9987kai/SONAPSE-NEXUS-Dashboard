@@ -1,0 +1,34 @@
+profile_name: research
+upstream_root: C:/Users/kai99/Desktop/kjk
+output_dir: reports/runs
+seed: 202
+cpu_threads: 4
+resources:
+  min_free_disk_gb: 15.0
+  max_ram_mb: 3072
+  max_parameters: 49152
+  max_memory_floats: 2560
+  max_wall_seconds: 1800
+connectome:
+  input_dim: 64
+  output_dim: 10
+  hidden_dim: 64
+  num_regions: 4
+  leak_alpha: 0.60
+  sparsity: 0.20
+  dynamics_type: standard_leaky
+  learning_rate: 0.025
+governor:
+  mode: evidence_plus_simulation
+  check_interval_steps: 30
+  utility_weights:
+    performance: 1.0
+    retention: 0.90
+    resilience: 0.90
+    cost: 0.25
+    uncertainty: 0.35
+  abstain_threshold: 0.015
+environment:
+  name: decisive_lifecycle
+  total_steps: 240
+  batch_size: 32

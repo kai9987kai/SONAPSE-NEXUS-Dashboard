@@ -1,0 +1,105 @@
+:root {
+  --bg: #0c1117;
+  --panel: #151c26;
+  --border: #263244;
+  --text: #e6edf3;
+  --muted: #93a1b5;
+  --accent: #38bdf8;
+  --ok: #34d399;
+  --reject: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.topbar h1 { font-size: 1.35rem; }
+.subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+.controls { display: flex; align-items: center; gap: 10px; }
+.file-btn {
+  background: #1e293b;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.badge {
+  background: #1e293b;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ok);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr; }
+  .span-2, .span-3 { grid-column: span 1 !important; }
+}
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.card h2 { font-size: 1rem; margin-bottom: 8px; color: #f8fafc; }
+.hint { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+canvas {
+  width: 100%;
+  background: #0a0f15;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+}
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.kv-list { display: grid; gap: 7px; font-size: 0.85rem; }
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #222d3d;
+  padding-bottom: 4px;
+}
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.tx-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: #10161f;
+  font-size: 0.83rem;
+}
+.tx-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 5px; }
+.tag-commit { color: var(--ok); }
+.tag-rollback { color: var(--reject); }
+.tx-meta { color: var(--muted); line-height: 1.45; }

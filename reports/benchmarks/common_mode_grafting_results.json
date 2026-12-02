@@ -1,0 +1,108 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "summary": {
+    "no_recovery": {
+      "pre_acc": 0.90722,
+      "damaged_acc": 0.10083,
+      "recovered_acc": 0.10083,
+      "relative_recovery": 0.0,
+      "total_steps_with_donor": 0.0
+    },
+    "confidence_recompute": {
+      "pre_acc": 0.90722,
+      "damaged_acc": 0.10083,
+      "recovered_acc": 0.10083,
+      "relative_recovery": 0.0,
+      "total_steps_with_donor": 0.0
+    },
+    "uncalibrated_graft": {
+      "pre_acc": 0.90722,
+      "damaged_acc": 0.10083,
+      "recovered_acc": 0.10056,
+      "relative_recovery": -0.00037,
+      "total_steps_with_donor": 0.0
+    },
+    "retrain_from_scratch_equal_steps": {
+      "pre_acc": 0.90722,
+      "damaged_acc": 0.10083,
+      "recovered_acc": 0.83167,
+      "relative_recovery": 0.90652,
+      "total_steps_with_donor": 16.0
+    },
+    "verified_tether_fallback_graft": {
+      "pre_acc": 0.90722,
+      "damaged_acc": 0.10083,
+      "recovered_acc": 0.73944,
+      "relative_recovery": 0.79285,
+      "total_steps_with_donor": 51.0
+    }
+  },
+  "contrasts": {
+    "tether_fallback_minus_retrain_equal_steps": {
+      "n_seeds": 8,
+      "treatment_mean": 0.73944,
+      "treatment_sd": 0.07426,
+      "control_mean": 0.83167,
+      "control_sd": 0.0258,
+      "mean_diff": -0.09222,
+      "sd_diff": 0.09117,
+      "ci95_low": -0.15,
+      "ci95_high": -0.03333,
+      "hedges_gz": -0.8992,
+      "permutation_p": 0.039062,
+      "wilcoxon_p": 0.039062,
+      "wins_ties_losses": [
+        2,
+        0,
+        6
+      ]
+    },
+    "tether_fallback_minus_confidence_recompute": {
+      "n_seeds": 8,
+      "treatment_mean": 0.73944,
+      "treatment_sd": 0.07426,
+      "control_mean": 0.10083,
+      "control_sd": 0.00264,
+      "mean_diff": 0.63861,
+      "sd_diff": 0.07235,
+      "ci95_low": 0.59194,
+      "ci95_high": 0.68445,
+      "hedges_gz": 7.846,
+      "permutation_p": 0.007812,
+      "wilcoxon_p": 0.007812,
+      "wins_ties_losses": [
+        8,
+        0,
+        0
+      ]
+    },
+    "tether_fallback_minus_uncalibrated_graft": {
+      "n_seeds": 8,
+      "treatment_mean": 0.73944,
+      "treatment_sd": 0.07426,
+      "control_mean": 0.10056,
+      "control_sd": 0.00486,
+      "mean_diff": 0.63889,
+      "sd_diff": 0.07168,
+      "ci95_low": 0.5925,
+      "ci95_high": 0.68444,
+      "hedges_gz": 7.9223,
+      "permutation_p": 0.007812,
+      "wilcoxon_p": 0.007812,
+      "wins_ties_losses": [
+        8,
+        0,
+        0
+      ]
+    }
+  }
+}

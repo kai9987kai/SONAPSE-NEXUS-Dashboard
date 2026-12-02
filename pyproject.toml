@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonapse-nexus"
+version = "0.1.0"
+description = "SONAPSE-NEXUS: Evidence-Guided Adaptive Neuroarchitecture consuming upstream NEXUS empirical archives"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Kai Piper", email = "kai9987kai@users.noreply.github.com"}
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "scipy>=1.11.0",
+  "torch>=2.2.0",
+  "pydantic>=2.6.0",
+  "pyyaml>=6.0",
+  "psutil>=5.9.0",
+  "scikit-learn>=1.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+nexus-agent = "sonapse_nexus.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

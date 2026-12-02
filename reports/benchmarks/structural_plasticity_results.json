@@ -1,0 +1,93 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "summary": {
+    "small_fixed_12": {
+      "mean_acc": 0.714306,
+      "birth_disruption": 0.0,
+      "params": 1054.0
+    },
+    "random_grown_12_to_28": {
+      "mean_acc": 0.800139,
+      "birth_disruption": 0.035556,
+      "params": 2894.0
+    },
+    "function_preserving_grown_12_to_28": {
+      "mean_acc": 0.800417,
+      "birth_disruption": 0.0,
+      "params": 2894.0
+    },
+    "param_matched_fixed_28": {
+      "mean_acc": 0.760833,
+      "birth_disruption": 0.0,
+      "params": 2894.0
+    }
+  },
+  "contrasts": {
+    "fp_grown_minus_small_fixed": {
+      "n_seeds": 8,
+      "treatment_mean": 0.80042,
+      "treatment_sd": 0.03457,
+      "control_mean": 0.71431,
+      "control_sd": 0.03125,
+      "mean_diff": 0.08611,
+      "sd_diff": 0.03579,
+      "ci95_low": 0.06194,
+      "ci95_high": 0.10819,
+      "hedges_gz": 2.1388,
+      "permutation_p": 0.007812,
+      "wilcoxon_p": 0.007812,
+      "wins_ties_losses": [
+        8,
+        0,
+        0
+      ]
+    },
+    "fp_grown_minus_random_grown": {
+      "n_seeds": 8,
+      "treatment_mean": 0.80042,
+      "treatment_sd": 0.03457,
+      "control_mean": 0.80014,
+      "control_sd": 0.01083,
+      "mean_diff": 0.00028,
+      "sd_diff": 0.03825,
+      "ci95_low": -0.02486,
+      "ci95_high": 0.02417,
+      "hedges_gz": 0.0065,
+      "permutation_p": 0.976562,
+      "wilcoxon_p": 1.0,
+      "wins_ties_losses": [
+        4,
+        0,
+        4
+      ]
+    },
+    "fp_grown_minus_param_matched_fixed": {
+      "n_seeds": 8,
+      "treatment_mean": 0.80042,
+      "treatment_sd": 0.03457,
+      "control_mean": 0.76083,
+      "control_sd": 0.03146,
+      "mean_diff": 0.03958,
+      "sd_diff": 0.04636,
+      "ci95_low": 0.01014,
+      "ci95_high": 0.06958,
+      "hedges_gz": 0.759,
+      "permutation_p": 0.070312,
+      "wilcoxon_p": 0.054688,
+      "wins_ties_losses": [
+        7,
+        0,
+        1
+      ]
+    }
+  }
+}

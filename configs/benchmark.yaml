@@ -1,0 +1,35 @@
+profile_name: benchmark
+upstream_root: C:/Users/kai99/Desktop/kjk
+output_dir: reports/benchmarks
+seeds: [101, 202, 303, 404, 505, 606, 707, 808]
+arms: [A, B, C, D, E, F, G]
+cpu_threads: 4
+resources:
+  min_free_disk_gb: 15.0
+  max_ram_mb: 2560
+  max_parameters: 32768
+  max_memory_floats: 1280
+  max_adaptation_steps: 96
+  max_wall_seconds: 1800
+connectome:
+  input_dim: 64
+  output_dim: 10
+  hidden_dim: 40
+  num_regions: 3
+  leak_alpha: 0.60
+  sparsity: 0.20
+  dynamics_type: standard_leaky
+  learning_rate: 0.03
+governor:
+  check_interval_steps: 30
+  utility_weights:
+    performance: 1.0
+    retention: 0.90
+    resilience: 0.85
+    cost: 0.25
+    uncertainty: 0.30
+  abstain_threshold: 0.015
+environment:
+  name: decisive_lifecycle
+  total_steps: 180
+  batch_size: 32

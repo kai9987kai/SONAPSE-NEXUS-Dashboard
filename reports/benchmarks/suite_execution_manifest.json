@@ -1,0 +1,119 @@
+{
+  "total_suite_wall_seconds": 705.662,
+  "resource_summary": {
+    "elapsed_seconds": 705.6456,
+    "peak_rss_mb": 457.01,
+    "free_disk_gb": 18.671,
+    "min_observed_free_disk_gb": 18.671,
+    "training_steps": 0,
+    "adaptation_steps": 0,
+    "simulation_rollout_steps": 0,
+    "pretrained_donor_steps": 0,
+    "total_accounted_steps_with_donors": 0,
+    "environment_interactions": 0,
+    "limits": {
+      "min_free_disk_gb": 15.0,
+      "max_ram_mb": 2560.0,
+      "max_parameters": 32768,
+      "max_memory_floats": 2560,
+      "max_adaptation_steps": 120,
+      "max_wall_seconds": 1800.0
+    },
+    "sealed_eval_access_count": 0
+  },
+  "upstream_audit": {
+    "available": true,
+    "upstream_root": "C:\\Users\\kai99\\Desktop\\kjk",
+    "db_path": "C:\\Users\\kai99\\Desktop\\kjk\\data\\nexus.db",
+    "opened_mode": "ro",
+    "tables": {
+      "schema_meta": 1,
+      "projects": 266,
+      "project_relationships": 192,
+      "sqlite_sequence": 2,
+      "hf_artifacts": 65,
+      "experiments": 2179,
+      "learning_curves": 3542,
+      "checkpoints": 544,
+      "mechanisms": 18,
+      "failures": 85,
+      "hypotheses": 7,
+      "papers": 127,
+      "campaigns": 4,
+      "artifacts": 437
+    },
+    "experiments_by_quality_and_status": [
+      {
+        "evidence_quality": "raw_experimental_artifact",
+        "status": "completed",
+        "count": 1494
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "completed",
+        "count": 426
+      },
+      {
+        "evidence_quality": "negative_result",
+        "status": "failed",
+        "count": 90
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "queued",
+        "count": 62
+      },
+      {
+        "evidence_quality": "reproducible_experiment",
+        "status": "completed",
+        "count": 40
+      },
+      {
+        "evidence_quality": "unverified_historical_claim",
+        "status": "completed",
+        "count": 31
+      },
+      {
+        "evidence_quality": "negative_result",
+        "status": "completed",
+        "count": 27
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "failed",
+        "count": 5
+      },
+      {
+        "evidence_quality": "reproducible_experiment",
+        "status": "failed",
+        "count": 3
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "running",
+        "count": 1
+      }
+    ]
+  },
+  "sealed_eval_integrity": {
+    "available": true,
+    "verified": true,
+    "total_problems": 685,
+    "files": {
+      "level_A.jsonl": true,
+      "level_B.jsonl": true,
+      "level_C.jsonl": true,
+      "level_D.jsonl": true,
+      "level_E.jsonl": true
+    },
+    "freeze_sha256": "d6a39c4e509c47946bc9151f5a3bd683774365fbbacf205a8b5f1bfa1a78add4"
+  },
+  "artifact_hashes": {
+    "evidence_transfer_results.json": "ce35046f6aec6d6b7c6a415f8e52f99fc4dcd432afb135d03a876ae3a5d3a6be",
+    "seven_arm_lifecycle_results.json": "968ffd52ec82f90f1d1a5956926b10a9c57d130992504a63002707b5cc76ab78",
+    "continual_learning_results.json": "4f6547852473f84763cb47902fa7b99ae6a3f096cbcd27c43bf87f19a15e12db",
+    "common_mode_grafting_results.json": "c9078fb85c511aec2a79c274009195277184f53c81958e48c5de46f0b1f619ed",
+    "structural_plasticity_results.json": "07de3b830c09372d7cf3c8d94a0af50aa98416aecfab3cafd38cdb6ef7fcf348",
+    "recursion_and_oneiris_results.json": "ea56f33a8212cd743dd320e8aea3f3af4314b2be6fd22b6645e37101f85283ec"
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONAPSE-NEXUS — Connectome & Evidence Provenance Inspector</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SONAPSE-NEXUS Connectome Inspector</h1>
+      <p class="subtitle">Real Execution Telemetry &amp; Empirical Evidence Provenance Viewer (Offline-Ready)</p>
+    </div>
+    <div class="controls">
+      <label class="file-btn">
+        Load Run JSON
+        <input type="file" id="fileInput" accept=".json" hidden />
+      </label>
+      <span id="runBadge" class="badge">Loaded: Latest Exported Run</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card span-2">
+      <h2>Adaptive Connectome Topology &amp; Graft Pathways</h2>
+      <p class="hint">Nodes coloured by neural region &amp; developmental origin (founder vs Genesis neurogenesis); cyan edges = locked protected synapses; amber node = attached Tether specialist graft.</p>
+      <canvas id="topologyCanvas" width="760" height="360"></canvas>
+      <div id="topologyStats" class="stat-strip"></div>
+    </section>
+
+    <section class="card">
+      <h2>Scientific &amp; Resource Summary</h2>
+      <div id="metricsPanel" class="kv-list"></div>
+    </section>
+
+    <section class="card span-3">
+      <h2>Lifecycle Sealed Accuracy &amp; Damage-Recovery Trajectory</h2>
+      <canvas id="curveCanvas" width="1100" height="220"></canvas>
+    </section>
+
+    <section class="card span-2">
+      <h2>Governor Transactions &amp; Evidence Provenance</h2>
+      <div id="transactionsList" class="tx-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Causal Diagnostics Log</h2>
+      <div id="diagnosticsList" class="tx-list"></div>
+    </section>
+  </main>
+
+  <script src="assets/latest_telemetry.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

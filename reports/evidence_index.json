@@ -1,0 +1,4002 @@
+{
+  "total_records": 61,
+  "capability_records": 56,
+  "shuffled": false,
+  "records": [
+    {
+      "experiment_id": "c2_iia_02_dual_soma_only",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "cue_recall_degradation",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "dual_soma_conversion",
+        "canonical_action": "enable_dual_soma",
+        "implementation_version": "campaign_ii",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "01_conventional_single_soma_fixed",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "retention_mean",
+        "metric_unit": "retention_score",
+        "channel": "retention",
+        "effect_raw": -0.03908999999999996,
+        "lower_is_better": false,
+        "effect_better_direction": -0.03908999999999996,
+        "standard_error": 0.06950251299413568,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 3.7e-05,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.06950251299413568
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SONAPSE-central\\research\\STUDY_IIA_SONAPSE_MEMORY_REPAIR.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "e05f66c45e5a7b9d6d31603141ec40f21918a9f3e3aa5658519ba07946273e9d",
+        "evidence_tier": "Tier E",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": "SE approximated from unpaired arm SDs; paired p from source."
+      }
+    },
+    {
+      "experiment_id": "c2_iia_03_magnitude_prune_only",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "cue_recall_degradation",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "magnitude_synapse_pruning",
+        "canonical_action": "prune_connections",
+        "implementation_version": "campaign_ii",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "01_conventional_single_soma_fixed",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "retention_mean",
+        "metric_unit": "retention_score",
+        "channel": "retention",
+        "effect_raw": 0.003970000000000029,
+        "lower_is_better": false,
+        "effect_better_direction": 0.003970000000000029,
+        "standard_error": 0.06937754905226905,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.031993,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.06937754905226905
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SONAPSE-central\\research\\STUDY_IIA_SONAPSE_MEMORY_REPAIR.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "e05f66c45e5a7b9d6d31603141ec40f21918a9f3e3aa5658519ba07946273e9d",
+        "evidence_tier": "Tier A",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "SE approximated from unpaired arm SDs; paired p from source."
+      }
+    },
+    {
+      "experiment_id": "c2_iia_08_repair_memory_protected_subgraph",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "cue_recall_degradation",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": "campaign_ii",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "01_conventional_single_soma_fixed",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "retention_mean",
+        "metric_unit": "retention_score",
+        "channel": "retention",
+        "effect_raw": 0.08622000000000007,
+        "lower_is_better": false,
+        "effect_better_direction": 0.08622000000000007,
+        "standard_error": 0.06115988554600147,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.001603,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.06115988554600147
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SONAPSE-central\\research\\STUDY_IIA_SONAPSE_MEMORY_REPAIR.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "e05f66c45e5a7b9d6d31603141ec40f21918a9f3e3aa5658519ba07946273e9d",
+        "evidence_tier": "Tier A",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "SE approximated from unpaired arm SDs; paired p from source."
+      }
+    },
+    {
+      "experiment_id": "c2_iia_09_repair_local_homeostasis",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "cue_recall_degradation",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "local_homeostatic_scaling",
+        "canonical_action": "stabilise_dynamics_and_lr",
+        "implementation_version": "campaign_ii",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "01_conventional_single_soma_fixed",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "retention_mean",
+        "metric_unit": "retention_score",
+        "channel": "retention",
+        "effect_raw": 0.011280000000000068,
+        "lower_is_better": false,
+        "effect_better_direction": 0.011280000000000068,
+        "standard_error": 0.06361025398864556,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.404081,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.06361025398864556
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SONAPSE-central\\research\\STUDY_IIA_SONAPSE_MEMORY_REPAIR.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "e05f66c45e5a7b9d6d31603141ec40f21918a9f3e3aa5658519ba07946273e9d",
+        "evidence_tier": "Tier C",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": "SE approximated from unpaired arm SDs; paired p from source."
+      }
+    },
+    {
+      "experiment_id": "c2_iib_dense_replay_vs_dense",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "01_matched_dense_mlp",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "all_domain_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.00539999999999996,
+        "lower_is_better": false,
+        "effect_better_direction": 0.00539999999999996,
+        "standard_error": 0.008371454473387524,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.558881,
+        "per_seed_differences": null,
+        "performance_change": 0.00539999999999996,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.008371454473387524
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SUPERMIX-central\\research\\STUDY_IIB_SUPERMIX_SPECIALIST_INTELLIGENCE.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "01eeaa4ef9e1bd6e2679c00ccc5db8e1ab09178043bc6d4f872bc7ab6dabda2e",
+        "evidence_tier": "Tier C",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c2_iib_02_unregularised_moe",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "05_dense_mlp_with_replay",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "all_domain_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.022199999999999998,
+        "lower_is_better": false,
+        "effect_better_direction": -0.022199999999999998,
+        "standard_error": 0.010925715079572596,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.028347,
+        "per_seed_differences": null,
+        "performance_change": -0.022199999999999998,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.010925715079572596
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SUPERMIX-central\\research\\STUDY_IIB_SUPERMIX_SPECIALIST_INTELLIGENCE.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "01eeaa4ef9e1bd6e2679c00ccc5db8e1ab09178043bc6d4f872bc7ab6dabda2e",
+        "evidence_tier": "Tier E",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c2_iib_03_uniform_entropy_moe",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "05_dense_mlp_with_replay",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "all_domain_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.019100000000000006,
+        "lower_is_better": false,
+        "effect_better_direction": -0.019100000000000006,
+        "standard_error": 0.013098520908866006,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.045669,
+        "per_seed_differences": null,
+        "performance_change": -0.019100000000000006,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.013098520908866006
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SUPERMIX-central\\research\\STUDY_IIB_SUPERMIX_SPECIALIST_INTELLIGENCE.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "01eeaa4ef9e1bd6e2679c00ccc5db8e1ab09178043bc6d4f872bc7ab6dabda2e",
+        "evidence_tier": "Tier E",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c2_iib_04_task_specialised_diverse_moe",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "05_dense_mlp_with_replay",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "all_domain_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.033899999999999986,
+        "lower_is_better": false,
+        "effect_better_direction": -0.033899999999999986,
+        "standard_error": 0.01019417725959285,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": 0.000335,
+        "per_seed_differences": null,
+        "performance_change": -0.033899999999999986,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.01019417725959285
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_ii",
+        "source_file": "SUPERMIX-central\\research\\STUDY_IIB_SUPERMIX_SPECIALIST_INTELLIGENCE.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "01eeaa4ef9e1bd6e2679c00ccc5db8e1ab09178043bc6d4f872bc7ab6dabda2e",
+        "evidence_tier": "Tier E",
+        "replication_status": "8_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_t1_damage_two_soft",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "correlated_module_failure",
+        "protocol": "damage_two_soft",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "tether_reliability_graft",
+        "canonical_action": "graft_verified_specialist",
+        "implementation_version": "5edc921",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "iit_receiver",
+        "independent_seeds": [
+          88001,
+          88002,
+          88003,
+          88004,
+          88005,
+          88006,
+          88007,
+          88008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "accuracy",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.230224609375,
+        "lower_is_better": false,
+        "effect_better_direction": 0.230224609375,
+        "standard_error": 0.03375617825255102,
+        "ci_low": 0.163330078125,
+        "ci_high": 0.295654296875,
+        "p_value": null,
+        "per_seed_differences": [
+          0.37890625,
+          0.166015625,
+          0.15625,
+          0.265625,
+          0.19140625,
+          0.3203125,
+          0.064453125,
+          0.298828125
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.230224609375,
+        "adaptation_cost": null,
+        "uncertainty": 0.03375617825255102
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_t1_damage_two_correlated",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "correlated_module_failure",
+        "protocol": "damage_two_correlated",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "tether_reliability_graft",
+        "canonical_action": "graft_verified_specialist",
+        "implementation_version": "5edc921",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "iit_receiver",
+        "independent_seeds": [
+          88001,
+          88002,
+          88003,
+          88004,
+          88005,
+          88006,
+          88007,
+          88008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "accuracy",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.1396484375,
+        "lower_is_better": false,
+        "effect_better_direction": 0.1396484375,
+        "standard_error": 0.032261439732142856,
+        "ci_low": 0.08154296875,
+        "ci_high": 0.2080078125,
+        "p_value": null,
+        "per_seed_differences": [
+          0.10546875,
+          0.041015625,
+          0.140625,
+          0.3125,
+          0.076171875,
+          0.11328125,
+          0.064453125,
+          0.263671875
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.1396484375,
+        "adaptation_cost": null,
+        "uncertainty": 0.032261439732142856
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_t1_damage_common",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "common_mode_failure",
+        "protocol": "damage_common",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "tether_reliability_graft",
+        "canonical_action": "graft_verified_specialist",
+        "implementation_version": "5edc921",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "iit_receiver",
+        "independent_seeds": [
+          88001,
+          88002,
+          88003,
+          88004,
+          88005,
+          88006,
+          88007,
+          88008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "accuracy",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.0,
+        "lower_is_better": false,
+        "effect_better_direction": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.0,
+        "adaptation_cost": null,
+        "uncertainty": 0.0
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier C",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_t1_damage_one",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "correlated_module_failure",
+        "protocol": "damage_one",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "tether_reliability_graft",
+        "canonical_action": "graft_verified_specialist",
+        "implementation_version": "5edc921",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "iit_receiver",
+        "independent_seeds": [
+          88001,
+          88002,
+          88003,
+          88004,
+          88005,
+          88006,
+          88007,
+          88008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "accuracy",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.003173828125,
+        "lower_is_better": false,
+        "effect_better_direction": 0.003173828125,
+        "standard_error": 0.001868423150510204,
+        "ci_low": -0.000732421875,
+        "ci_high": 0.006591796875,
+        "p_value": null,
+        "per_seed_differences": [
+          0.005859375,
+          0.0,
+          0.01171875,
+          0.005859375,
+          0.005859375,
+          0.001953125,
+          0.001953125,
+          -0.0078125
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.003173828125,
+        "adaptation_cost": null,
+        "uncertainty": 0.001868423150510204
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier C",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_roll_vs_random",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_roll",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "random_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.036948953199273174,
+        "lower_is_better": true,
+        "effect_better_direction": 0.036948953199273174,
+        "standard_error": 0.0033576841898311505,
+        "ci_low": -0.04382003562888699,
+        "ci_high": -0.03065791360474888,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.0433054109630914,
+          -0.03153419366956911,
+          -0.05418499944072094,
+          -0.03143068101421298,
+          -0.029839227738170535,
+          -0.04755851876908661,
+          -0.03427999494832916,
+          -0.023458599051004662
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0033576841898311505
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_roll_vs_unlocked",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_roll",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "unlocked_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.042752425427900205,
+        "lower_is_better": true,
+        "effect_better_direction": 0.042752425427900205,
+        "standard_error": 0.003746556799810937,
+        "ci_low": -0.05060526898645898,
+        "ci_high": -0.03591876633120011,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.052449999612607684,
+          -0.03603272440127067,
+          -0.06452028239092783,
+          -0.0375472365738323,
+          -0.03653704821162458,
+          -0.046098043313097914,
+          -0.04155559572896893,
+          -0.027278473190871753
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.003746556799810937
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_perm_vs_random",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_perm",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "random_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.03795484449592779,
+        "lower_is_better": true,
+        "effect_better_direction": 0.03795484449592779,
+        "standard_error": 0.002848493886670536,
+        "ci_low": -0.04379353843956263,
+        "ci_high": -0.03262744240381413,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.0348838625707527,
+          -0.02616043813590009,
+          -0.03706901859613916,
+          -0.031559195361447814,
+          -0.038743528498172655,
+          -0.05314860705877392,
+          -0.047396391392628315,
+          -0.0346777143536077
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.002848493886670536
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_perm_vs_unlocked",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_perm",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "unlocked_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.04447935535142371,
+        "lower_is_better": true,
+        "effect_better_direction": 0.04447935535142371,
+        "standard_error": 0.003181717034153728,
+        "ci_low": -0.050555726406959434,
+        "ci_high": -0.03808339563307682,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.04232405630517132,
+          -0.028334778865860652,
+          -0.052111154080081365,
+          -0.03808904939349454,
+          -0.040855916742858614,
+          -0.05400728313904751,
+          -0.05753788928264954,
+          -0.042574715002226135
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.003181717034153728
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_xor_vs_random",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_xor",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "random_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.037705917435106234,
+        "lower_is_better": true,
+        "effect_better_direction": 0.037705917435106234,
+        "standard_error": 0.0027775205982363757,
+        "ci_low": -0.043142015220081736,
+        "ci_high": -0.032254134474995144,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.04168414816031697,
+          -0.035571006348870504,
+          -0.03742670155107981,
+          -0.02227706050812857,
+          -0.03432117671067081,
+          -0.05259737834827537,
+          -0.03648525874268037,
+          -0.04128460911082746
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0027775205982363757
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_xor_vs_unlocked",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_xor",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "unlocked_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.04615140642111193,
+        "lower_is_better": true,
+        "effect_better_direction": 0.04615140642111193,
+        "standard_error": 0.0023572161506274143,
+        "ci_low": -0.05021361521718605,
+        "ci_high": -0.04097332790672659,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.04927562498557299,
+          -0.043621969736519384,
+          -0.05230837899710135,
+          -0.029992970235816152,
+          -0.044155630309150845,
+          -0.05303063598612802,
+          -0.04760175450170616,
+          -0.04922428661690054
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0023572161506274143
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_proj_vs_random",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_proj",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "random_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.036236956228859106,
+        "lower_is_better": true,
+        "effect_better_direction": 0.036236956228859106,
+        "standard_error": 0.0032682101098855244,
+        "ci_low": -0.04231761905800359,
+        "ci_high": -0.029506235427252333,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.032949579897280354,
+          -0.021216579744364653,
+          -0.04157662809227977,
+          -0.03289207385337867,
+          -0.02482181397781162,
+          -0.04682962746399148,
+          -0.04599627503880464,
+          -0.043613071762961655
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0032682101098855244
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_proj_vs_unlocked",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_proj",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "unlocked_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.04267286898535915,
+        "lower_is_better": true,
+        "effect_better_direction": 0.04267286898535915,
+        "standard_error": 0.0033506734922792818,
+        "ci_low": -0.049018922718731185,
+        "ci_high": -0.0358842826289964,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.04792723170722686,
+          -0.030718631002999333,
+          -0.05088887357129207,
+          -0.03252501657199694,
+          -0.030401100326530386,
+          -0.054706023622093744,
+          -0.05107175405354765,
+          -0.04314432102718624
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0033506734922792818
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_all_vs_random",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_all",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "random_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.03721166783979157,
+        "lower_is_better": true,
+        "effect_better_direction": 0.03721166783979157,
+        "standard_error": 0.0023851919929577924,
+        "ci_low": -0.04202712556589232,
+        "ci_high": -0.03267717295349777,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.038205750397860366,
+          -0.028620554474676096,
+          -0.042564336920054915,
+          -0.029539752684292,
+          -0.03193143673120641,
+          -0.05003353291003183,
+          -0.04103948003061063,
+          -0.03575849856960037
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0023851919929577924
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_m1_all_vs_unlocked",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "synthetic_all",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "unlocked_mask",
+        "independent_seeds": [
+          90001,
+          90002,
+          90003,
+          90004,
+          90005,
+          90006,
+          90007,
+          90008
+        ],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_old_mse",
+        "metric_unit": "mse",
+        "channel": "retention",
+        "effect_raw": -0.044014014046448745,
+        "lower_is_better": true,
+        "effect_better_direction": 0.044014014046448745,
+        "standard_error": 0.002663410283204554,
+        "ci_low": -0.04924308259797468,
+        "ci_high": -0.038802514287812825,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.0479942281526447,
+          -0.0346770260016625,
+          -0.05495717225985065,
+          -0.03453856819378498,
+          -0.0379874238975411,
+          -0.051960496515091784,
+          -0.04944174839171807,
+          -0.040555448959296164
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.002663410283204554
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-ORIGIN",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier A",
+        "replication_status": "fresh_8_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_s1_markers_removed_test_kmeans_minus_dense_accuracy",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "dense_replay",
+        "independent_seeds": [
+          85001,
+          85002,
+          85003,
+          85004,
+          85005,
+          85006,
+          85007,
+          85008,
+          85009,
+          85010,
+          85011,
+          85012
+        ],
+        "n_independent_seeds": 12,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "unseen_generator_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.014062494039535522,
+        "lower_is_better": false,
+        "effect_better_direction": -0.014062494039535522,
+        "standard_error": 0.012555803318007463,
+        "ci_low": -0.03880207737286886,
+        "ci_high": 0.010416671633720398,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0062499940395355225,
+          0.04062500596046448,
+          0.018750011920928955,
+          -0.03749999403953552,
+          -0.009375005960464478,
+          0.05312502384185791,
+          0.034375011920928955,
+          -0.06562498211860657,
+          -0.04062500596046448,
+          -0.09062498807907104,
+          -0.04062497615814209,
+          -0.03750002384185791
+        ],
+        "performance_change": -0.014062494039535522,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.012555803318007463
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier C",
+        "replication_status": "fresh_12_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_s1_markers_removed_test_learned_gate_minus_dense_accuracy",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "dense_replay",
+        "independent_seeds": [
+          85001,
+          85002,
+          85003,
+          85004,
+          85005,
+          85006,
+          85007,
+          85008,
+          85009,
+          85010,
+          85011,
+          85012
+        ],
+        "n_independent_seeds": 12,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "unseen_generator_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.007812495032946269,
+        "lower_is_better": false,
+        "effect_better_direction": -0.007812495032946269,
+        "standard_error": 0.011692177124169409,
+        "ci_low": -0.030729159712791443,
+        "ci_high": 0.015104174613952637,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0062499940395355225,
+          0.012500017881393433,
+          0.07187500596046448,
+          -0.012499988079071045,
+          -0.012500017881393433,
+          0.034375011920928955,
+          0.012500017881393433,
+          -0.043749988079071045,
+          -0.06562498211860657,
+          -0.078125,
+          -0.012499988079071045,
+          -0.00625002384185791
+        ],
+        "performance_change": -0.007812495032946269,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.011692177124169409
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier C",
+        "replication_status": "fresh_12_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_s1_markers_removed_unseen_kmeans_minus_dense_accuracy",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "dense_replay",
+        "independent_seeds": [
+          85001,
+          85002,
+          85003,
+          85004,
+          85005,
+          85006,
+          85007,
+          85008,
+          85009,
+          85010,
+          85011,
+          85012
+        ],
+        "n_independent_seeds": 12,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "unseen_generator_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.034635414679845176,
+        "lower_is_better": false,
+        "effect_better_direction": -0.034635414679845176,
+        "standard_error": 0.008769135694114529,
+        "ci_low": -0.0520833358168602,
+        "ci_high": -0.017708323895931244,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.034375011920928955,
+          -0.05312499403953552,
+          -0.06562501192092896,
+          0.0,
+          -0.0031249821186065674,
+          -0.04062500596046448,
+          -0.0062499940395355225,
+          0.012500017881393433,
+          -0.07500001788139343,
+          -0.02499997615814209,
+          -0.03749999403953552,
+          -0.08750000596046448
+        ],
+        "performance_change": -0.034635414679845176,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.008769135694114529
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier E",
+        "replication_status": "fresh_12_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c3_s1_markers_removed_unseen_learned_gate_minus_dense_accuracy",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "marker_free_learned_moe_routing",
+        "canonical_action": "introduce_uncalibrated_moe_router",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "dense_replay",
+        "independent_seeds": [
+          85001,
+          85002,
+          85003,
+          85004,
+          85005,
+          85006,
+          85007,
+          85008,
+          85009,
+          85010,
+          85011,
+          85012
+        ],
+        "n_independent_seeds": 12,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "unseen_generator_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.032812500993410744,
+        "lower_is_better": false,
+        "effect_better_direction": -0.032812500993410744,
+        "standard_error": 0.006842584076787339,
+        "ci_low": -0.04609375943740209,
+        "ci_high": -0.01927082985639572,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.018750011920928955,
+          -0.03125,
+          -0.03125,
+          -0.015625,
+          -0.03437498211860657,
+          -0.04375001788139343,
+          -0.043749988079071045,
+          0.009375005960464478,
+          -0.05312502384185791,
+          0.00625002384185791,
+          -0.06562501192092896,
+          -0.07187500596046448
+        ],
+        "performance_change": -0.032812500993410744,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.006842584076787339
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+        "project_group": "SUPERMIX-central",
+        "campaign_id": "campaign_iii",
+        "source_file": "SONAPSE-central\\research\\campaign_iii\\reports\\effects.json",
+        "source_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+        "artifact_hash": "1366d19d860a98852d7b2e18435952547568c580af78707d3e3478e31f70cb2c",
+        "evidence_tier": "Tier E",
+        "replication_status": "fresh_12_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam1_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 1.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.0,
+        "lower_is_better": false,
+        "effect_better_direction": 0.0,
+        "standard_error": 0.0004813246053138235,
+        "ci_low": -0.0009433962264150941,
+        "ci_high": 0.0009433962264150941,
+        "p_value": 1.0,
+        "per_seed_differences": null,
+        "performance_change": 0.0,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0004813246053138235
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam10_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 10.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.00466476256419133,
+        "lower_is_better": false,
+        "effect_better_direction": 0.00466476256419133,
+        "standard_error": 0.004638739307005088,
+        "ci_low": -0.004430468204053109,
+        "ci_high": 0.013753389879406833,
+        "p_value": 0.75390625,
+        "per_seed_differences": null,
+        "performance_change": 0.00466476256419133,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.004638739307005088
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam100_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 100.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.08528821187467546,
+        "lower_is_better": false,
+        "effect_better_direction": -0.08528821187467546,
+        "standard_error": 0.0013958413554100897,
+        "ci_low": -0.08831227280595466,
+        "ci_high": -0.08284057469274711,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": -0.08528821187467546,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0013958413554100897
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "numerical_instability",
+        "transcribed_from_report": false,
+        "notes": "lambda>=100 diverged at lr 0.05 (setup limit, excluded)"
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam1000_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 1000.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.0863891293058681,
+        "lower_is_better": false,
+        "effect_better_direction": -0.0863891293058681,
+        "standard_error": 0.0014439738159414707,
+        "ci_low": -0.08959667647567943,
+        "ci_high": -0.08393629911718886,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": -0.0863891293058681,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0014439738159414707
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "numerical_instability",
+        "transcribed_from_report": false,
+        "notes": "lambda>=100 diverged at lr 0.05 (setup limit, excluded)"
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam0_lock0.05_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.05,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.0005660377358490565,
+        "lower_is_better": false,
+        "effect_better_direction": -0.0005660377358490565,
+        "standard_error": 0.0006738544474393529,
+        "ci_low": -0.0018867924528301883,
+        "ci_high": 0.0007547169811320753,
+        "p_value": 0.5078125,
+        "per_seed_differences": null,
+        "performance_change": -0.0005660377358490565,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0006738544474393529
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam0_lock0.1_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.1,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.0004926624737945501,
+        "lower_is_better": false,
+        "effect_better_direction": -0.0004926624737945501,
+        "standard_error": 0.00270700523395941,
+        "ci_low": -0.005290006988120194,
+        "ci_high": 0.005321453529000694,
+        "p_value": 0.453125,
+        "per_seed_differences": null,
+        "performance_change": -0.0004926624737945501,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.00270700523395941
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam0_lock0.2_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.2,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.3180179383122087,
+        "lower_is_better": false,
+        "effect_better_direction": 0.3180179383122087,
+        "standard_error": 0.01836545304175562,
+        "ci_low": 0.2816607684367768,
+        "ci_high": 0.3536533443604588,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.3180179383122087,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.01836545304175562
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam0_lock0_rep0.1",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.1
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.003787561146051713,
+        "lower_is_better": false,
+        "effect_better_direction": -0.003787561146051713,
+        "standard_error": 0.001835272893224377,
+        "ci_low": -0.00738644304682041,
+        "ci_high": -0.0001921733053808522,
+        "p_value": 0.109375,
+        "per_seed_differences": null,
+        "performance_change": -0.003787561146051713,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.001835272893224377
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier E",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam0_lock0_rep0.25",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.25
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.046159707396508494,
+        "lower_is_better": false,
+        "effect_better_direction": 0.046159707396508494,
+        "standard_error": 0.01071063366588726,
+        "ci_low": 0.02702815763660491,
+        "ci_high": 0.06901384160688297,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.046159707396508494,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.01071063366588726
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam0_lock0_rep0.5",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.5
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.35884404310836715,
+        "lower_is_better": false,
+        "effect_better_direction": 0.35884404310836715,
+        "standard_error": 0.019458859650259046,
+        "ci_low": 0.31692118810865566,
+        "ci_high": 0.3931999179376711,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.35884404310836715,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.019458859650259046
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_split_lam100_lock0_rep0.25",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "class_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 100.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.25
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.08547169811320757,
+        "lower_is_better": false,
+        "effect_better_direction": -0.08547169811320757,
+        "standard_error": 0.0013062001674479732,
+        "ci_low": -0.08832265881945649,
+        "ci_high": -0.08320235416306043,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": -0.08547169811320757,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0013062001674479732
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "numerical_instability",
+        "transcribed_from_report": false,
+        "notes": "lambda>=100 diverged at lr 0.05 (setup limit, excluded)"
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam1_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 1.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.061962962962962956,
+        "lower_is_better": false,
+        "effect_better_direction": 0.061962962962962956,
+        "standard_error": 0.006717687074829937,
+        "ci_low": 0.04944444444444442,
+        "ci_high": 0.07577777777777778,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.061962962962962956,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.006717687074829937
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam10_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 10.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.0974814814814815,
+        "lower_is_better": false,
+        "effect_better_direction": -0.0974814814814815,
+        "standard_error": 0.009193121693121675,
+        "ci_low": -0.11537037037037037,
+        "ci_high": -0.07933333333333341,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": -0.0974814814814815,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.009193121693121675
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier E",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam100_lock0_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "soft_ewc_anchoring",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 100.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.4608148148148149,
+        "lower_is_better": false,
+        "effect_better_direction": -0.4608148148148149,
+        "standard_error": 0.010128495842781539,
+        "ci_low": -0.4809629629629629,
+        "ci_high": -0.4412592592592593,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": -0.4608148148148149,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.010128495842781539
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "numerical_instability",
+        "transcribed_from_report": false,
+        "notes": "lambda>=100 diverged at lr 0.05 (setup limit, excluded)"
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam0_lock0.05_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.05,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.0211111111111111,
+        "lower_is_better": false,
+        "effect_better_direction": 0.0211111111111111,
+        "standard_error": 0.0031934996220710395,
+        "ci_low": 0.014518518518518552,
+        "ci_high": 0.027037037037037026,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.0211111111111111,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0031934996220710395
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam0_lock0.1_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.1,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.04370370370370371,
+        "lower_is_better": false,
+        "effect_better_direction": 0.04370370370370371,
+        "standard_error": 0.0038832199546485415,
+        "ci_low": 0.03611111111111107,
+        "ci_high": 0.051333333333333356,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.04370370370370371,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0038832199546485415
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam0_lock0.2_rep0",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "importance_subgraph_freeze",
+        "canonical_action": "freeze_important_subgraph",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.2,
+          "replay_fraction": 0.0
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.0016296296296296141,
+        "lower_is_better": false,
+        "effect_better_direction": -0.0016296296296296141,
+        "standard_error": 0.015721844293272877,
+        "ci_low": -0.03148148148148148,
+        "ci_high": 0.0301481481481482,
+        "p_value": 1.0,
+        "per_seed_differences": null,
+        "performance_change": -0.0016296296296296141,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.015721844293272877
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier C",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam0_lock0_rep0.1",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.1
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.10096296296296296,
+        "lower_is_better": false,
+        "effect_better_direction": 0.10096296296296296,
+        "standard_error": 0.00510204081632651,
+        "ci_low": 0.09162962962962969,
+        "ci_high": 0.1116296296296296,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.10096296296296296,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.00510204081632651
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam0_lock0_rep0.25",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.25
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.16855555555555563,
+        "lower_is_better": false,
+        "effect_better_direction": 0.16855555555555563,
+        "standard_error": 0.0066609977324263115,
+        "ci_low": 0.15492592592592594,
+        "ci_high": 0.18103703703703708,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.16855555555555563,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0066609977324263115
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_digits_permuted_lam0_lock0_rep0.5",
+      "context": {
+        "architecture_family": "mlp",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "domain_incremental",
+        "dynamics_regime": null,
+        "parameter_count": 9610,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "constrained_experience_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {
+          "lambda": 0.0,
+          "lock_fraction": 0.0,
+          "replay_fraction": 0.5
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "no_protection",
+        "independent_seeds": [],
+        "n_independent_seeds": 10,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_final_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": 0.1827777777777778,
+        "lower_is_better": false,
+        "effect_better_direction": 0.1827777777777778,
+        "standard_error": 0.009353741496598657,
+        "ci_low": 0.16418518518518516,
+        "ci_high": 0.2008518518518519,
+        "p_value": 0.001953125,
+        "per_seed_differences": null,
+        "performance_change": 0.1827777777777778,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.009353741496598657
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+        "project_group": "SONAPSE-central",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "10_seed_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_tether_vs_iit_worst_recoverable",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "correlated_module_failure",
+        "protocol": "damage_two",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "tether_reliability_graft",
+        "canonical_action": "graft_verified_specialist",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "single_iit",
+        "independent_seeds": [],
+        "n_independent_seeds": 8,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "worst_recoverable_acc",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.118896484375,
+        "lower_is_better": false,
+        "effect_better_direction": 0.118896484375,
+        "standard_error": 0.022732481664540817,
+        "ci_low": 0.076171875,
+        "ci_high": 0.165283203125,
+        "p_value": 0.0078125,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.118896484375,
+        "adaptation_cost": null,
+        "uncertainty": 0.022732481664540817
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\CAMPAIGN_IV_RESULTS.json",
+        "source_commit": null,
+        "artifact_hash": "c7fa8006f2791c6b8216e015bbed535afc0142b3f52e2d97540e1b9feaa45d1d",
+        "evidence_tier": "Tier A",
+        "replication_status": "third_independent_panel",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_rep_two_soma_dual",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "heldout",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "dual_soma_conversion",
+        "canonical_action": "enable_dual_soma",
+        "implementation_version": null,
+        "parameters": {
+          "variant": "dual"
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "point_neuron",
+        "independent_seeds": [],
+        "n_independent_seeds": 20,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "heldout_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.021,
+        "lower_is_better": false,
+        "effect_better_direction": -0.021,
+        "standard_error": 0.009183673469387754,
+        "ci_low": -0.039,
+        "ci_high": -0.003,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": -0.021,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.009183673469387754
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Two-Soma-Neuron-Lab",
+        "project_group": "Two-Soma-Neuron-Lab",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\INDEPENDENT_REPLICATION_REPORT.md",
+        "source_commit": null,
+        "artifact_hash": "8830617f7d4c7d66815e032801a207b3d1f0821215faec7219c426cd597d1c45",
+        "evidence_tier": "Tier E",
+        "replication_status": "20_new_seeds",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": true,
+        "notes": "Report gives points; converted to accuracy fraction (/100)."
+      }
+    },
+    {
+      "experiment_id": "c4_rep_two_soma_open",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "heldout",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "dual_soma_conversion",
+        "canonical_action": "enable_dual_soma",
+        "implementation_version": null,
+        "parameters": {
+          "variant": "open"
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "point_neuron",
+        "independent_seeds": [],
+        "n_independent_seeds": 20,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "heldout_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.028,
+        "lower_is_better": false,
+        "effect_better_direction": -0.028,
+        "standard_error": 0.012244897959183675,
+        "ci_low": -0.052,
+        "ci_high": -0.004,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": -0.028,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.012244897959183675
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Two-Soma-Neuron-Lab",
+        "project_group": "Two-Soma-Neuron-Lab",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\INDEPENDENT_REPLICATION_REPORT.md",
+        "source_commit": null,
+        "artifact_hash": "8830617f7d4c7d66815e032801a207b3d1f0821215faec7219c426cd597d1c45",
+        "evidence_tier": "Tier E",
+        "replication_status": "20_new_seeds",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": true,
+        "notes": "Report gives points; converted to accuracy fraction (/100)."
+      }
+    },
+    {
+      "experiment_id": "c4_rep_two_soma_dsag",
+      "context": {
+        "architecture_family": "sonapse_connectome",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "heldout",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "dual_soma_conversion",
+        "canonical_action": "enable_dual_soma",
+        "implementation_version": null,
+        "parameters": {
+          "variant": "dsag"
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "point_neuron",
+        "independent_seeds": [],
+        "n_independent_seeds": 20,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "heldout_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.032,
+        "lower_is_better": false,
+        "effect_better_direction": -0.032,
+        "standard_error": 0.010459183673469387,
+        "ci_low": -0.053,
+        "ci_high": -0.012,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": -0.032,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.010459183673469387
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Two-Soma-Neuron-Lab",
+        "project_group": "Two-Soma-Neuron-Lab",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\INDEPENDENT_REPLICATION_REPORT.md",
+        "source_commit": null,
+        "artifact_hash": "8830617f7d4c7d66815e032801a207b3d1f0821215faec7219c426cd597d1c45",
+        "evidence_tier": "Tier E",
+        "replication_status": "20_new_seeds",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": true,
+        "notes": "Report gives points; converted to accuracy fraction (/100)."
+      }
+    },
+    {
+      "experiment_id": "c3_oddity_grafted_vs_fixed",
+      "context": {
+        "architecture_family": "modular_recurrent",
+        "task_family": "damage_recovery",
+        "failure_type": "correlated_module_failure",
+        "protocol": "graft_transplant",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "unvalidated_direct_grafting",
+        "canonical_action": "uncalibrated_direct_graft",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "fixed_agent",
+        "independent_seeds": [],
+        "n_independent_seeds": 3,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "success_rate",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": -0.275,
+        "lower_is_better": false,
+        "effect_better_direction": -0.275,
+        "standard_error": 0.007653061224489789,
+        "ci_low": -0.29,
+        "ci_high": -0.26,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": -0.275,
+        "adaptation_cost": null,
+        "uncertainty": 0.007653061224489789
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/ODDITY-LAB",
+        "project_group": "ODDITY-LAB",
+        "campaign_id": "campaign_iii",
+        "source_file": "data\\contexts\\BEST_SUPPORTED_MECHANISMS.md",
+        "source_commit": null,
+        "artifact_hash": "d9aaedd206fe749ec50f98e6b55cd99d499ca9d8323415d2a9ed6c91ab0de550",
+        "evidence_tier": "Tier E",
+        "replication_status": "3_batches_24_pairs",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": true,
+        "notes": "Range across batches used as interval (not a bootstrap CI); n=3 batches conservatively."
+      }
+    },
+    {
+      "experiment_id": "c5_tether2_tether_fallback_damage_common_s701",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "common_mode_failure",
+        "protocol": "damage_common",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "tether_ii_cross_channel_fallback",
+        "canonical_action": "graft_verified_specialist",
+        "implementation_version": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "parameters": {
+          "tau_fallback": 0.6,
+          "tau_recompute": 0.5
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "standalone_tether",
+        "independent_seeds": [
+          701
+        ],
+        "n_independent_seeds": 1,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "damage_common_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.892578125,
+        "lower_is_better": false,
+        "effect_better_direction": 0.892578125,
+        "standard_error": 0.11958547058516601,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.892578125,
+        "adaptation_cost": null,
+        "uncertainty": 0.11958547058516601
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\reports\\campaign_v\\pilot_tether2_seed701.json",
+        "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "artifact_hash": "793d068b04bbef93bd9a797f17eac3270987260aa6745c2910139e21340bdfdb",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_1_seed_7_queued",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "Single seed: no CI. SE assigned downstream from T1 per-seed SD proxy."
+      }
+    },
+    {
+      "experiment_id": "c5_tether2_tether_recompute_damage_common_s701",
+      "context": {
+        "architecture_family": "modular_specialist",
+        "task_family": "damage_recovery",
+        "failure_type": "common_mode_failure",
+        "protocol": "damage_common",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "confidence_only_common_mode_gate",
+        "canonical_action": "confidence_gated_recompute",
+        "implementation_version": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "parameters": {
+          "tau_fallback": 0.6,
+          "tau_recompute": 0.5
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "standalone_tether",
+        "independent_seeds": [
+          701
+        ],
+        "n_independent_seeds": 1,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "damage_common_accuracy",
+        "metric_unit": "accuracy",
+        "channel": "recovery",
+        "effect_raw": 0.0,
+        "lower_is_better": false,
+        "effect_better_direction": 0.0,
+        "standard_error": 0.11958547058516601,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": 0.0,
+        "adaptation_cost": null,
+        "uncertainty": 0.11958547058516601
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+        "project_group": "Supermix-Tether",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\reports\\campaign_v\\pilot_tether2_seed701.json",
+        "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+        "artifact_hash": "793d068b04bbef93bd9a797f17eac3270987260aa6745c2910139e21340bdfdb",
+        "evidence_tier": "Tier C",
+        "replication_status": "pilot_1_seed_7_queued",
+        "outcome_class": "genuine_null",
+        "transcribed_from_report": false,
+        "notes": "Single seed: no CI. SE assigned downstream from T1 per-seed SD proxy."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_smooth",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "smooth",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": -0.011147977932228331,
+        "lower_is_better": true,
+        "effect_better_direction": 0.011147977932228331,
+        "standard_error": 0.007542617234255198,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          8.901260153604704e-05,
+          9.11943882097036e-05,
+          7.228597284853706e-05,
+          0.00017363863588891186,
+          0.00036465572678831304,
+          5.648272753221428e-05,
+          -0.052988400781438315,
+          -0.037042692729192056
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.007542617234255198
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_oscillatory",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "oscillatory",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": -0.09234359149630342,
+        "lower_is_better": true,
+        "effect_better_direction": 0.09234359149630342,
+        "standard_error": 0.05977275339788442,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0013942670894321262,
+          2.6385050559663267e-05,
+          -0.11473845936473556,
+          -0.016560400944807728,
+          -0.1075994823924179,
+          -0.49319505200036384,
+          -0.003094196701505898,
+          -0.004981792706588169
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.05977275339788442
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_discontinuous",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "discontinuous",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": 2.7609965622175,
+        "lower_is_better": true,
+        "effect_better_direction": -2.7609965622175,
+        "standard_error": 1.0001392396061997,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0990479477401928,
+          0.04415799712451807,
+          -0.03011887635769395,
+          -0.02655595547097973,
+          -0.00920605545914932,
+          4.951820260481319,
+          7.703432877382482,
+          7.438572814657946,
+          -0.011441480883513554,
+          -0.008460709742450067,
+          6.656402197473042,
+          6.324307729664286
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 1.0001392396061997
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_spiking",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "spiking",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": 7.545460532692424,
+        "lower_is_better": true,
+        "effect_better_direction": -7.545460532692424,
+        "standard_error": 0.01961427666389381,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          7.52584625602853,
+          7.565074809356318
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.01961427666389381
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_plastic",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "plastic",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": -0.37003181319528183,
+        "lower_is_better": true,
+        "effect_better_direction": 0.37003181319528183,
+        "standard_error": 0.1994547263637913,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.05395361429491134,
+          -0.15460128689741745,
+          -0.9438606411954246,
+          -0.32771171039337404
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.1994547263637913
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_chaotic",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "chaotic",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": 0.22350598421469992,
+        "lower_is_better": true,
+        "effect_better_direction": -0.22350598421469992,
+        "standard_error": 0.04172764801847695,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          0.18177833619622297,
+          0.26523363223317686
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.04172764801847695
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c5_recursion_host_vs_linear_nonstationary",
+      "context": {
+        "architecture_family": "recurrent_surrogate",
+        "task_family": "dynamics_simulation",
+        "failure_type": "poor_prediction_accuracy",
+        "protocol": null,
+        "dynamics_regime": "nonstationary",
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "nonlinear_recursion_host",
+        "canonical_action": "use_nonlinear_surrogate",
+        "implementation_version": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "linear_surrogate",
+        "independent_seeds": [
+          0,
+          1
+        ],
+        "n_independent_seeds": 2,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "rollout_rmse",
+        "metric_unit": "rmse",
+        "channel": "performance",
+        "effect_raw": -0.0005517107610221172,
+        "lower_is_better": true,
+        "effect_better_direction": 0.0005517107610221172,
+        "standard_error": 0.0005461419979364557,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          -0.001097852758958573,
+          -5.5687630856615655e-06
+        ],
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.0005461419979364557
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+        "project_group": "SONAPSE-RECURSION",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_recursion\\smoke.json",
+        "source_commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+        "artifact_hash": "73c8df9a6ceb4666de61c9f552cec9dfd311b9def1f7e314ea0028b773ed7228",
+        "evidence_tier": "Tier B",
+        "replication_status": "pilot_2_seeds_20_queued",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": "Target x seed rows are not independent seeds; SE is optimistic."
+      }
+    },
+    {
+      "experiment_id": "c4_rep_neurograft_cli_output_dir_collision",
+      "context": {
+        "architecture_family": "model_based_rl",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": null,
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "prioritised_error_replay",
+        "canonical_action": "activate_memory_replay",
+        "implementation_version": null,
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "uniform_replay",
+        "independent_seeds": [],
+        "n_independent_seeds": 0,
+        "paired_design": false
+      },
+      "outcomes": {
+        "metric_name": null,
+        "metric_unit": null,
+        "channel": "performance",
+        "effect_raw": null,
+        "lower_is_better": false,
+        "effect_better_direction": null,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": null
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/NEUROGRAFT",
+        "project_group": "NEUROGRAFT",
+        "campaign_id": "campaign_iv",
+        "source_file": null,
+        "source_commit": null,
+        "artifact_hash": null,
+        "evidence_tier": "Tier C",
+        "replication_status": "wrapper_error_requeued_r3",
+        "outcome_class": "infrastructure_or_setup_error",
+        "transcribed_from_report": false,
+        "notes": "Pre-created output directory rejected by native CLI; zero training steps; not capability evidence."
+      }
+    }
+  ]
+}

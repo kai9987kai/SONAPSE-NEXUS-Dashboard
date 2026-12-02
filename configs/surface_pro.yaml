@@ -1,0 +1,34 @@
+profile_name: surface_pro
+upstream_root: C:/Users/kai99/Desktop/kjk
+output_dir: reports/runs
+seed: 101
+cpu_threads: 4
+resources:
+  min_free_disk_gb: 15.0
+  max_ram_mb: 2048
+  max_parameters: 32768
+  max_memory_floats: 2560
+  max_wall_seconds: 600
+connectome:
+  input_dim: 64
+  output_dim: 10
+  hidden_dim: 48
+  num_regions: 3
+  leak_alpha: 0.60
+  sparsity: 0.20
+  dynamics_type: standard_leaky
+  learning_rate: 0.03
+governor:
+  mode: evidence_guided
+  check_interval_steps: 30
+  utility_weights:
+    performance: 1.0
+    retention: 0.90
+    resilience: 0.85
+    cost: 0.25
+    uncertainty: 0.30
+  abstain_threshold: 0.015
+environment:
+  name: sequential_continual
+  total_steps: 180
+  batch_size: 32
