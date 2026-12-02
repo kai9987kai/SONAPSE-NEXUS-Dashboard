@@ -18,12 +18,14 @@
 
 | Artifact File | Seed Panel | SHA-256 Digest |
 |---|---|---|
+| `sensorimotor_24seed_cross_substrate_results.json` | `24` seeds (`2001..2024`) | `3316e729677b6c9f1d6a77a2439fa274a7e4926653df80325ef7daa9f0c49278` |
+| `auxiliary_fidelity_sweep_24seed_results.json` | `24` seeds (`2001..2024`) | `92505e737a3a148f7bd843f58518fde18d13a7861fec9b1d2e42a6e0893002ab` |
 | `hybrid_24seed_ablation_results.json` | `24` seeds (`1001..1024`) | `f040e7e7282c665097aec09aca6e0f56b991fe8d1a15d26e8c2f19509ad46108` |
 | `common_mode_grafting_24seed_results.json` | `24` seeds (`1001..1024`) | `9fd587b438889c39bf6542a9d9dd3b37dbc13c2f9d3888a038e39ebb30d4d742` |
-| `evidence_transfer_results.json` (`64` records) | Grouped splits | `5272235b8aebb45f2e68ec23fd022ab0a4a645cb0480b0a7b3186650cf09aeca` |
+| `evidence_transfer_results.json` (`70` records) | Grouped splits | `4d605f578e511165c3683ef24a2931684b76e2b83f4013c00f686b1d20b42d54` |
 | `seven_arm_lifecycle_results.json` (`v0.1.0`) | `8` seeds (`101..808`) | `968ffd52ec82f90f1d1a5956926b10a9c57d130992504a63002707b5cc76ab78` |
 | `continual_learning_results.json` | `8` seeds (`101..808`) | `4f6547852473f84763cb47902fa7b99ae6a3f096cbcd27c43bf87f19a15e12db` |
-| `common_mode_grafting_results.json` (`v0.1.0`) | `8` seeds (`101..808`) | `c9078fb85c511aec2a79c2740091958e48c5de46f0b1f619ed` |
+| `common_mode_grafting_results.json` (`v0.1.0`) | `8` seeds (`101..808`) | `c9078fb85c511aec2a79c274009195277184f53c81958e48c5de46f0b1f619ed` |
 | `structural_plasticity_results.json` | `8` seeds (`101..808`) | `07de3b830c09372d7cf3c8d94a0af50aa98416aecfab3cafd38cdb6ef7fcf348` |
 | `recursion_and_oneiris_results.json` | `8` seeds (`101..808`) | `ea56f33a8212cd743dd320e8aea3f3af4314b2be6fd22b6645e37101f85283ec` |
 
@@ -33,8 +35,9 @@
 
 ```powershell
 pip install -e . --no-deps --no-build-isolation
-pytest -v                                                    # 15 passed
-python experiments/protocols/run_complete_benchmark_suite.py # Phase-1 8-seed suite (seeds 101..808)
-python experiments/protocols/run_hybrid_24seed_study.py      # Phase-2 24-seed hybrid confirmatory suite (seeds 1001..1024)
-nexus-agent inspect --run-id latest                          # Offline HTML5 Connectome Inspector
+pytest -v                                                       # 17 passed
+python experiments/protocols/run_complete_benchmark_suite.py    # Phase-1 8-seed suite (seeds 101..808)
+python experiments/protocols/run_hybrid_24seed_study.py         # Phase-2 24-seed hybrid optical-digit suite (seeds 1001..1024)
+python experiments/protocols/run_sensorimotor_and_sweep_study.py # Phase-3 24-seed sensorimotor & fidelity-sweep suite (seeds 2001..2024)
+nexus-agent inspect --run-id latest                             # Offline HTML5 Connectome Inspector
 ```

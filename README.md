@@ -35,6 +35,9 @@ nexus-agent audit-evidence
 nexus-agent build-evidence-index
 nexus-agent train --config configs/smoke.yaml
 nexus-agent benchmark --protocol decisive_mve --seeds 101,202,303,404,505,606,707,808
+nexus-agent benchmark --protocol hybrid_confirmatory_24 --seeds 1001..1024
+nexus-agent benchmark --protocol sensorimotor_cross_substrate --seeds 2001..2024
+nexus-agent benchmark --protocol auxiliary_fidelity_sweep --seeds 2001..2024
 nexus-agent inspect --run-id latest
 ```
 
@@ -45,3 +48,8 @@ nexus-agent inspect --run-id latest
 - [Architecture Specification](docs/architecture/ARCHITECTURE_SPECIFICATION.md)
 - [Hypothesis Register](docs/research/HYPOTHESIS_REGISTER.md)
 - [Experimental Protocols](docs/methodology/EXPERIMENTAL_PROTOCOLS.md)
+- [24-Seed Lifecycle & Hybrid Confirmatory Results](docs/research/BASELINE_RESULTS.md)
+- [24-Seed Sensorimotor & Auxiliary-Fidelity Sweep Results](docs/research/SENSORIMOTOR_AND_FIDELITY_SWEEP_RESULTS.md)
+- [Common-Mode Failure & Head Inhibition Results](docs/research/COMMON_MODE_FAILURE_RESULTS.md)
+- [Negative & Boundary Findings Catalogue](docs/research/NEGATIVE_RESULTS.md)
+- [Working Research Manuscript Draft](reports/PAPER_DRAFT_SONAPSE_NEXUS.md)

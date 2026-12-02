@@ -1,0 +1,121 @@
+{
+  "sensorimotor_and_sweep_wall_seconds": 2743.48,
+  "resource_summary": {
+    "elapsed_seconds": 2743.4796,
+    "peak_rss_mb": 332.96,
+    "free_disk_gb": 16.73,
+    "min_observed_free_disk_gb": 16.628,
+    "training_steps": 0,
+    "adaptation_steps": 0,
+    "simulation_rollout_steps": 0,
+    "pretrained_donor_steps": 0,
+    "total_accounted_steps_with_donors": 0,
+    "environment_interactions": 0,
+    "limits": {
+      "min_free_disk_gb": 15.0,
+      "max_ram_mb": 2560.0,
+      "max_parameters": 32768,
+      "max_memory_floats": 2560,
+      "max_adaptation_steps": 120,
+      "max_wall_seconds": 1800.0
+    },
+    "sealed_eval_access_count": 0
+  },
+  "upstream_audit": {
+    "available": true,
+    "upstream_root": "C:\\Users\\kai99\\Desktop\\kjk",
+    "db_path": "C:\\Users\\kai99\\Desktop\\kjk\\data\\nexus.db",
+    "opened_mode": "ro",
+    "tables": {
+      "schema_meta": 1,
+      "projects": 266,
+      "project_relationships": 192,
+      "sqlite_sequence": 2,
+      "hf_artifacts": 65,
+      "experiments": 2201,
+      "learning_curves": 3542,
+      "checkpoints": 544,
+      "mechanisms": 18,
+      "failures": 96,
+      "hypotheses": 7,
+      "papers": 127,
+      "campaigns": 4,
+      "artifacts": 437
+    },
+    "experiments_by_quality_and_status": [
+      {
+        "evidence_quality": "raw_experimental_artifact",
+        "status": "completed",
+        "count": 1494
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "completed",
+        "count": 458
+      },
+      {
+        "evidence_quality": "negative_result",
+        "status": "failed",
+        "count": 101
+      },
+      {
+        "evidence_quality": "reproducible_experiment",
+        "status": "completed",
+        "count": 56
+      },
+      {
+        "evidence_quality": "unverified_historical_claim",
+        "status": "completed",
+        "count": 31
+      },
+      {
+        "evidence_quality": "negative_result",
+        "status": "completed",
+        "count": 27
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "queued",
+        "count": 21
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "failed",
+        "count": 5
+      },
+      {
+        "evidence_quality": "negative_result",
+        "status": "queued",
+        "count": 4
+      },
+      {
+        "evidence_quality": "reproducible_experiment",
+        "status": "failed",
+        "count": 3
+      },
+      {
+        "evidence_quality": "controlled_experiment",
+        "status": "running",
+        "count": 1
+      }
+    ]
+  },
+  "sealed_eval_integrity": {
+    "available": true,
+    "verified": true,
+    "total_problems": 685,
+    "files": {
+      "level_A.jsonl": true,
+      "level_B.jsonl": true,
+      "level_C.jsonl": true,
+      "level_D.jsonl": true,
+      "level_E.jsonl": true
+    },
+    "freeze_sha256": "d6a39c4e509c47946bc9151f5a3bd683774365fbbacf205a8b5f1bfa1a78add4"
+  },
+  "artifact_hashes": {
+    "evidence_transfer_results.json": "4d605f578e511165c3683ef24a2931684b76e2b83f4013c00f686b1d20b42d54",
+    "sensorimotor_24seed_cross_substrate_results.json": "3316e729677b6c9f1d6a77a2439fa274a7e4926653df80325ef7daa9f0c49278",
+    "auxiliary_fidelity_sweep_24seed_results.json": "92505e737a3a148f7bd843f58518fde18d13a7861fec9b1d2e42a6e0893002ab"
+  }
+}

@@ -861,7 +861,8 @@ class UpstreamNexusAdapter:
 
     def _campaign_v_recursion(self) -> List[ArchitecturalDecisionRecord]:
         r = self.upstream_root
-        p = r / "data" / "workspaces" / "c5_recursion" / "smoke.json"
+        panel_p = r / "data" / "workspaces" / "c5_recursion" / "panel.json"
+        p = panel_p if panel_p.exists() else (r / "data" / "workspaces" / "c5_recursion" / "smoke.json")
         data = json.loads(p.read_text(encoding="utf-8"))
         h = _sha256_file(p)
         by_cls: Dict[str, List[Dict[str, Any]]] = {}
@@ -869,25 +870,31 @@ class UpstreamNexusAdapter:
             by_cls.setdefault(row["dyn_class"], []).append(row)
         out: List[ArchitecturalDecisionRecord] = []
         for dcls, rows in by_cls.items():
-            diffs = [float(x["test"]["host"]) - float(x["test"]["linear"]) for x in rows]
-            mean = float(np.mean(diffs))
-            seeds = sorted({int(x["seed"]) for x in rows})
+            by_seed: Dict[int, List[float]] = {}
+            for x in rows:
+                by_seed.setdefault(int(x["seed"]), []).append(float(x["test"]["host"]) - float(x["test"]["linear"]))
+            seeds = sorted(by_seed.keys())
+            seed_diffs = [float(np.mean(by_seed[s])) for s in seeds]
+            mean = float(np.mean(seed_diffs))
+            n_s = len(seeds)
             out.append(ArchitecturalDecisionRecord(
-                experiment_id=f"c5_recursion_host_vs_linear_{dcls}",
+                experiment_id=f"c5_recursion_host_vs_linear_{dcls}_n{n_s}",
                 context=RecordContext(architecture_family="recurrent_surrogate", task_family="dynamics_simulation",
                                       failure_type="poor_prediction_accuracy", dynamics_regime=dcls),
                 intervention=RecordIntervention(mechanism="nonlinear_recursion_host", canonical_action="use_nonlinear_surrogate",
                                                 implementation_version=data.get("pin")),
                 comparison=RecordComparison(baseline="linear_surrogate", independent_seeds=seeds,
-                                            n_independent_seeds=len(seeds), paired_design=True),
-                outcomes=_make_outcome("rollout_rmse", "rmse", "performance", mean, True, len(rows), per_seed=diffs),
+                                            n_independent_seeds=n_s, paired_design=True),
+                outcomes=_make_outcome("rollout_rmse", "rmse", "performance", mean, True, n_s,
+                                       per_seed=seed_diffs if n_s >= 2 else None),
                 provenance=RecordProvenance(source_repository="https://github.com/kai9987kai/SONAPSE-RECURSION",
                                             project_group="SONAPSE-RECURSION", campaign_id="campaign_v",
                                             source_file=str(p.relative_to(r)), source_commit=data.get("pin"),
-                                            artifact_hash=h, evidence_tier=EvidenceTier.TIER_B,
-                                            replication_status="pilot_2_seeds_20_queued",
+                                            artifact_hash=h,
+                                            evidence_tier=(EvidenceTier.TIER_A if mean < 0 else EvidenceTier.TIER_E) if n_s >= 3 else EvidenceTier.TIER_B,
+                                            replication_status=f"completed_{n_s}_seeds" if n_s >= 3 else "pilot_2_seeds_20_queued",
                                             outcome_class=OutcomeClass.GENUINE_POSITIVE if mean < 0 else OutcomeClass.GENUINE_NEGATIVE,
-                                            notes="Target x seed rows are not independent seeds; SE is optimistic."),
+                                            notes="Per-seed mean across class targets; SE across independent seeds."),
             ))
         return out
 

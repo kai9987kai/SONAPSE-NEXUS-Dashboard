@@ -28,6 +28,10 @@ from sonapse_nexus.evaluation.benchmark import (
     run_seven_arm_benchmark,
     run_structural_plasticity_study,
 )
+from sonapse_nexus.evaluation.sensorimotor_study import (
+    run_auxiliary_channel_fidelity_sweep,
+    run_sensorimotor_24seed_benchmark,
+)
 from sonapse_nexus.evidence.store import EvidenceStore
 from sonapse_nexus.governor.controller import NexusGovernor, UtilityWeights
 from sonapse_nexus.memory.replay import ConstrainedReplayMemory
@@ -254,6 +258,10 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
         res = run_hybrid_24seed_ablation(seeds=seeds, upstream_root=upstream)
         if "sample_run_I_first_seed" in res:
             _write_inspector_bundle(res["sample_run_I_first_seed"], Path.cwd())
+    elif proto == "sensorimotor_cross_substrate":
+        res = run_sensorimotor_24seed_benchmark(seeds=seeds, upstream_root=upstream)
+    elif proto == "auxiliary_fidelity_sweep":
+        res = run_auxiliary_channel_fidelity_sweep(seeds=seeds)
     elif proto == "continual_learning":
         res = run_continual_memory_study(seeds=seeds)
     elif proto == "common_mode_failure":
@@ -415,6 +423,8 @@ def build_parser() -> argparse.ArgumentParser:
             "decisive_mve",
             "all_arms",
             "hybrid_24seed",
+            "sensorimotor_cross_substrate",
+            "auxiliary_fidelity_sweep",
             "continual_learning",
             "common_mode_failure",
             "structural_plasticity",
