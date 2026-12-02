@@ -62,9 +62,9 @@ def paired_statistical_comparison(
         perm_means = np.abs((signs * diffs[None, :]).mean(axis=1))
         perm_p = float(np.mean(perm_means >= obs_abs - 1e-12))
     else:
-        signs = rng.choice([-1.0, 1.0], size=(20000, n))
+        signs = rng.choice([-1.0, 1.0], size=(50000, n))
         perm_means = np.abs((signs * diffs[None, :]).mean(axis=1))
-        perm_p = float((np.sum(perm_means >= obs_abs - 1e-12) + 1) / 20001.0)
+        perm_p = float((np.sum(perm_means >= obs_abs - 1e-12) + 1) / 50001.0)
 
     # Wilcoxon signed-rank test where non-zero differences exist
     nonzero = diffs[np.abs(diffs) > 1e-12]

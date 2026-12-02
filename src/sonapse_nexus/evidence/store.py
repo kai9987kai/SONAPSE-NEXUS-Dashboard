@@ -288,9 +288,10 @@ class EvidenceStore:
 
         w_arr = np.asarray(w_all, dtype=float)
         w_norm = w_arr / max(1e-12, w_arr.sum())
-        pred_perf = float(np.dot(w_norm, np.asarray(perf_vals)))
-        pred_ret = float(np.dot(w_norm, np.asarray(ret_vals)))
-        pred_rec = float(np.dot(w_norm, np.asarray(rec_vals)))
+        # Attenuate by max_sim so imperfect context matches shrink smoothly toward zero
+        pred_perf = float(np.dot(w_norm, np.asarray(perf_vals))) * max_sim
+        pred_ret = float(np.dot(w_norm, np.asarray(ret_vals))) * max_sim
+        pred_rec = float(np.dot(w_norm, np.asarray(rec_vals))) * max_sim
         est_cost = float(np.dot(w_norm, np.asarray(cost_vals)))
         base_unc = float(np.dot(w_norm, np.asarray(unc_vals)))
         dispersion = float(np.sqrt(np.dot(w_norm, (np.asarray(perf_vals) - pred_perf) ** 2)))
@@ -307,7 +308,7 @@ class EvidenceStore:
             estimated_cost=round(est_cost, 5),
             uncertainty=round(total_unc, 5),
             ood_score=round(ood, 4),
-            insufficient_evidence=bool(ood > 0.62),
+            insufficient_evidence=bool(ood > 0.42),
             supporting_experiment_ids=pos_ids[:6],
             negative_experiment_ids=neg_ids[:6],
             mean_tier_weight=round(float(w_arr.mean()), 4),

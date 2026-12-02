@@ -1,0 +1,150 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024
+  ],
+  "summary": {
+    "no_recovery": {
+      "pre_acc": 0.90204,
+      "damaged_acc": 0.10019,
+      "recovered_acc": 0.10019,
+      "relative_recovery": 0.0,
+      "total_steps_with_donor": 0.0
+    },
+    "confidence_recompute": {
+      "pre_acc": 0.90204,
+      "damaged_acc": 0.10019,
+      "recovered_acc": 0.10019,
+      "relative_recovery": 0.0,
+      "total_steps_with_donor": 0.0
+    },
+    "uncalibrated_graft": {
+      "pre_acc": 0.90204,
+      "damaged_acc": 0.10019,
+      "recovered_acc": 0.10019,
+      "relative_recovery": 0.0,
+      "total_steps_with_donor": 0.0
+    },
+    "retrain_from_scratch_equal_steps": {
+      "pre_acc": 0.90204,
+      "damaged_acc": 0.10019,
+      "recovered_acc": 0.83417,
+      "relative_recovery": 0.91602,
+      "total_steps_with_donor": 16.0
+    },
+    "verified_tether_additive_0.5_graft": {
+      "pre_acc": 0.90204,
+      "damaged_acc": 0.10019,
+      "recovered_acc": 0.7263,
+      "relative_recovery": 0.78132,
+      "total_steps_with_donor": 51.0
+    },
+    "verified_tether_fallback_graft": {
+      "pre_acc": 0.90204,
+      "damaged_acc": 0.10019,
+      "recovered_acc": 0.91435,
+      "relative_recovery": 1.01582,
+      "total_steps_with_donor": 51.0
+    }
+  },
+  "contrasts": {
+    "inhibited_minus_additive_tether_graft": {
+      "n_seeds": 24,
+      "treatment_mean": 0.91435,
+      "treatment_sd": 0.01419,
+      "control_mean": 0.7263,
+      "control_sd": 0.13197,
+      "mean_diff": 0.18806,
+      "sd_diff": 0.12862,
+      "ci95_low": 0.13907,
+      "ci95_high": 0.23991,
+      "hedges_gz": 1.4139,
+      "permutation_p": 2e-05,
+      "wilcoxon_p": 1.8e-05,
+      "wins_ties_losses": [
+        24,
+        0,
+        0
+      ]
+    },
+    "tether_fallback_minus_retrain_equal_steps": {
+      "n_seeds": 24,
+      "treatment_mean": 0.91435,
+      "treatment_sd": 0.01419,
+      "control_mean": 0.83417,
+      "control_sd": 0.02796,
+      "mean_diff": 0.08019,
+      "sd_diff": 0.02636,
+      "ci95_low": 0.07,
+      "ci95_high": 0.09065,
+      "hedges_gz": 2.9418,
+      "permutation_p": 2e-05,
+      "wilcoxon_p": 1.8e-05,
+      "wins_ties_losses": [
+        24,
+        0,
+        0
+      ]
+    },
+    "tether_fallback_minus_confidence_recompute": {
+      "n_seeds": 24,
+      "treatment_mean": 0.91435,
+      "treatment_sd": 0.01419,
+      "control_mean": 0.10019,
+      "control_sd": 0.00261,
+      "mean_diff": 0.81417,
+      "sd_diff": 0.01423,
+      "ci95_low": 0.80833,
+      "ci95_high": 0.81954,
+      "hedges_gz": 55.3135,
+      "permutation_p": 2e-05,
+      "wilcoxon_p": 1.8e-05,
+      "wins_ties_losses": [
+        24,
+        0,
+        0
+      ]
+    },
+    "tether_fallback_minus_uncalibrated_graft": {
+      "n_seeds": 24,
+      "treatment_mean": 0.91435,
+      "treatment_sd": 0.01419,
+      "control_mean": 0.10019,
+      "control_sd": 0.00261,
+      "mean_diff": 0.81417,
+      "sd_diff": 0.01423,
+      "ci95_low": 0.80833,
+      "ci95_high": 0.81954,
+      "hedges_gz": 55.3135,
+      "permutation_p": 2e-05,
+      "wilcoxon_p": 1.8e-05,
+      "wins_ties_losses": [
+        24,
+        0,
+        0
+      ]
+    }
+  }
+}

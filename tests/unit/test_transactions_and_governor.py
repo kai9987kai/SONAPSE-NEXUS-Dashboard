@@ -14,13 +14,15 @@ from sonapse_nexus.transactions.manager import CandidateValidator, TransactionMa
 
 
 def test_transaction_commit_rollback_and_exception_recovery() -> None:
+    torch.manual_seed(5)
     model = AdaptiveConnectome(input_dim=64, hidden_dim=16, output_dim=10, seed=5)
     opt = torch.optim.Adam(model.parameters(), lr=0.03)
     mem = ConstrainedReplayMemory(max_floats=256, strategy="none", seed=5)
     xv = torch.randn(20, 64)
-    yv = torch.randint(0, 10, (20,))
+    # Set labels equal to model's initial predictions so zeroing readout strictly degrades accuracy
     with torch.no_grad():
         orig_out = model(xv).clone()
+        yv = orig_out.argmax(dim=-1)
 
     ev = DiagnosticEvent(step=1, primary_failure="insufficient_capacity", confidence=0.8, severity=0.5)
     prop = InterventionProposal(action="enable_dual_soma", mechanism="dual_soma_conversion", utility=0.1)

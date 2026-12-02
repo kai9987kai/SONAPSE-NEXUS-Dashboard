@@ -236,7 +236,10 @@ class UpstreamNexusAdapter:
             self._campaign_iii_effects,
             self._campaign_iv_results,
             self._campaign_iv_replications_transcribed,
+            self._campaign_iv_antipode_json,
             self._campaign_v_tether_ii,
+            self._campaign_v_constrained_replay,
+            self._campaign_v_genesis,
             self._campaign_v_recursion,
             self._infrastructure_records,
         ):
@@ -560,45 +563,300 @@ class UpstreamNexusAdapter:
             ))
         return out
 
-    # ------------------------------------------------------------------ Campaign V
-    def _campaign_v_tether_ii(self) -> List[ArchitecturalDecisionRecord]:
+    def _campaign_iv_antipode_json(self) -> List[ArchitecturalDecisionRecord]:
+        """Extracts verbatim primary seed-606 replication contrasts from c4_rep_SUPERMIX-ANTIPODE.json."""
         r = self.upstream_root
-        p = r / "data" / "reports" / "campaign_v" / "pilot_tether2_seed701.json"
-        t2 = json.loads(p.read_text(encoding="utf-8"))
+        p = r / "data" / "reports" / "campaign_iv" / "replication" / "c4_rep_SUPERMIX-ANTIPODE.json"
+        if not p.exists():
+            return []
+        data = json.loads(p.read_text(encoding="utf-8"))
         h = _sha256_file(p)
-        s = t2["systems"]
-        base = float(s["tether"]["damage_common"]["acc"])
+        tail = str(data.get("stdout_tail", ""))
+        scores: Dict[str, List[float]] = {}
+        for m in re.finditer(r"\[PRIMARY s=\d+\]\s+(G\d+_\w+)\s+test_acc=([0-9.]+)", tail):
+            scores.setdefault(m.group(1), []).append(float(m.group(2)))
+        if "G1_pos_ordinary" not in scores:
+            return []
+        base_vals = scores["G1_pos_ordinary"]
         out: List[ArchitecturalDecisionRecord] = []
-        # Single-seed: SE taken from the per-seed SD of the multi-seed T1 Tether panel (data-derived proxy), if available.
+        for arm_key in ("G5_neg_contrastive", "G6_neg_curriculum"):
+            if arm_key not in scores or len(scores[arm_key]) != len(base_vals):
+                continue
+            diffs = [a - b for a, b in zip(scores[arm_key], base_vals)]
+            eff = float(np.mean(diffs))
+            n = len(diffs)
+            sd_p = self.single_seed_sd_proxy or 0.05
+            rec = ArchitecturalDecisionRecord(
+                experiment_id=f"c4_rep_antipode_{arm_key}",
+                context=RecordContext(
+                    architecture_family="supermix_moe",
+                    task_family="continual_learning",
+                    failure_type="catastrophic_forgetting",
+                    protocol="failure_guided_finetune",
+                ),
+                intervention=RecordIntervention(
+                    mechanism="failure_guided_antipode",
+                    canonical_action="apply_soft_ewc_anchor",
+                    implementation_version=data.get("repository_revision"),
+                    parameters={"antipode_arm": arm_key},
+                ),
+                comparison=RecordComparison(baseline="G1_pos_ordinary", n_independent_seeds=n, paired_design=True),
+                outcomes=_make_outcome(
+                    "test_acc", "accuracy", "performance", eff, False, n, per_seed=diffs if n >= 2 else None
+                ),
+                provenance=RecordProvenance(
+                    source_repository="https://github.com/kai9987kai/SUPERMIX-ANTIPODE",
+                    project_group="SUPERMIX-ANTIPODE",
+                    campaign_id="campaign_iv",
+                    source_file=str(p.relative_to(r)),
+                    source_commit=data.get("repository_revision"),
+                    artifact_hash=h,
+                    evidence_tier=EvidenceTier.TIER_E if eff <= 0 else EvidenceTier.TIER_B,
+                    replication_status=f"replicated_{n}_seeds_parsed",
+                    outcome_class=OutcomeClass.GENUINE_NEGATIVE if eff < -0.005 else OutcomeClass.GENUINE_NULL,
+                ),
+            )
+            if rec.outcomes.standard_error is None:
+                rec.outcomes.standard_error = sd_p
+                rec.outcomes.uncertainty = sd_p
+            out.append(rec)
+        return out
+
+    # ------------------------------------------------------------------ Campaign V (Dynamic Multi-Seed Aggregation)
+    def _campaign_v_tether_ii(self) -> List[ArchitecturalDecisionRecord]:
+        """Dynamically aggregates all completed seed_*.json files in c5_tether2 (or pilot_tether2_seed701.json)."""
+        r = self.upstream_root
+        ws_dir = r / "data" / "workspaces" / "c5_tether2"
+        seed_files = sorted(ws_dir.glob("seed_*.json")) if ws_dir.exists() else []
+        if not seed_files:
+            pilot = r / "data" / "reports" / "campaign_v" / "pilot_tether2_seed701.json"
+            if pilot.exists():
+                seed_files = [pilot]
+        if not seed_files:
+            return []
+
+        payloads = [json.loads(f.read_text(encoding="utf-8")) for f in seed_files]
+        seeds = [int(d["seed"]) for d in payloads]
+        n = len(payloads)
+        h = _sha256_file(seed_files[0]) if n == 1 else _sha256_json([_sha256_file(f) for f in seed_files])
+        src_rel = str(seed_files[0].relative_to(r)) if n == 1 else str(ws_dir.relative_to(r))
         sd_proxy = self.single_seed_sd_proxy
-        for sysname, mech, act in (("tether_fallback", "tether_ii_cross_channel_fallback", "graft_verified_specialist"),
-                                   ("tether_recompute", "confidence_only_common_mode_gate", "confidence_gated_recompute")):
-            eff = float(s[sysname]["damage_common"]["acc"]) - base
+
+        out: List[ArchitecturalDecisionRecord] = []
+        for sysname, mech, act in (
+            ("tether_fallback", "tether_ii_cross_channel_fallback", "graft_verified_specialist"),
+            ("tether_recompute", "confidence_only_common_mode_gate", "confidence_gated_recompute"),
+        ):
+            diffs = [
+                float(d["systems"][sysname]["damage_common"]["acc"])
+                - float(d["systems"]["tether"]["damage_common"]["acc"])
+                for d in payloads
+            ]
+            eff = float(np.mean(diffs))
             if abs(eff) < 1e-9:
-                cls, tier = OutcomeClass.GENUINE_NULL, EvidenceTier.TIER_C
+                cls = OutcomeClass.GENUINE_NULL
+                tier = EvidenceTier.TIER_A if n >= 3 else EvidenceTier.TIER_C
             elif eff > 0:
-                cls, tier = OutcomeClass.GENUINE_POSITIVE, EvidenceTier.TIER_B
+                cls = OutcomeClass.GENUINE_POSITIVE
+                tier = EvidenceTier.TIER_A if n >= 3 else EvidenceTier.TIER_B
             else:
-                cls, tier = OutcomeClass.GENUINE_NEGATIVE, EvidenceTier.TIER_E
-            out.append(ArchitecturalDecisionRecord(
-                experiment_id=f"c5_tether2_{sysname}_damage_common_s701",
-                context=RecordContext(architecture_family="modular_specialist", task_family="damage_recovery",
-                                      failure_type="common_mode_failure", protocol="damage_common"),
-                intervention=RecordIntervention(mechanism=mech, canonical_action=act, implementation_version=t2.get("tether_pin"),
-                                                parameters={"tau_fallback": t2.get("tau_fallback"), "tau_recompute": t2.get("tau_recompute")}),
-                comparison=RecordComparison(baseline="standalone_tether", independent_seeds=[int(t2["seed"])],
-                                            n_independent_seeds=1, paired_design=True),
-                outcomes=_make_outcome("damage_common_accuracy", "accuracy", "recovery", eff, False, 1, sd_of_diff=None),
-                provenance=RecordProvenance(source_repository="https://github.com/kai9987kai/Supermix-Tether",
-                                            project_group="Supermix-Tether", campaign_id="campaign_v",
-                                            source_file=str(p.relative_to(r)), source_commit=t2.get("tether_pin"),
-                                            artifact_hash=h, evidence_tier=tier, replication_status="pilot_1_seed_7_queued",
-                                            outcome_class=cls,
-                                            notes="Single seed: no CI. SE assigned downstream from T1 per-seed SD proxy."),
-            ))
-            if sd_proxy is not None:
-                out[-1].outcomes.standard_error = sd_proxy
-                out[-1].outcomes.uncertainty = sd_proxy
+                cls = OutcomeClass.GENUINE_NEGATIVE
+                tier = EvidenceTier.TIER_E
+
+            rec = ArchitecturalDecisionRecord(
+                experiment_id=f"c5_tether2_{sysname}_damage_common_n{n}",
+                context=RecordContext(
+                    architecture_family="modular_specialist",
+                    task_family="damage_recovery",
+                    failure_type="common_mode_failure",
+                    protocol="damage_common",
+                ),
+                intervention=RecordIntervention(
+                    mechanism=mech,
+                    canonical_action=act,
+                    implementation_version=payloads[0].get("tether_pin"),
+                    parameters={
+                        "tau_fallback": payloads[0].get("tau_fallback"),
+                        "tau_recompute": payloads[0].get("tau_recompute"),
+                    },
+                ),
+                comparison=RecordComparison(
+                    baseline="standalone_tether",
+                    independent_seeds=seeds,
+                    n_independent_seeds=n,
+                    paired_design=True,
+                ),
+                outcomes=_make_outcome(
+                    "damage_common_accuracy",
+                    "accuracy",
+                    "recovery",
+                    eff,
+                    False,
+                    n,
+                    per_seed=diffs if n >= 2 else None,
+                ),
+                provenance=RecordProvenance(
+                    source_repository="https://github.com/kai9987kai/Supermix-Tether",
+                    project_group="Supermix-Tether",
+                    campaign_id="campaign_v",
+                    source_file=src_rel,
+                    source_commit=payloads[0].get("tether_pin"),
+                    artifact_hash=h,
+                    evidence_tier=tier,
+                    replication_status=f"completed_{n}_seeds" if n >= 3 else "pilot_1_seed_7_queued",
+                    outcome_class=cls,
+                    notes="Dynamic C-V aggregator; single-seed SE uses T1 SD proxy until >=2 seeds land.",
+                ),
+            )
+            if rec.outcomes.standard_error is None and sd_proxy is not None:
+                rec.outcomes.standard_error = sd_proxy
+                rec.outcomes.uncertainty = sd_proxy
+            out.append(rec)
+        return out
+
+    def _campaign_v_constrained_replay(self) -> List[ArchitecturalDecisionRecord]:
+        """Dynamically aggregates completed Campaign V constrained-replay seed files if present."""
+        r = self.upstream_root
+        ws_dir = r / "data" / "workspaces" / "c5_cl"
+        seed_files = sorted(ws_dir.glob("*.json")) if ws_dir.exists() else []
+        if not seed_files:
+            return []
+        rows_all: List[Dict[str, Any]] = []
+        for f in seed_files:
+            loaded = json.loads(f.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                rows_all.extend(loaded)
+        if not rows_all:
+            return []
+        out: List[ArchitecturalDecisionRecord] = []
+        by_proto_method: Dict[tuple[str, str], List[float]] = {}
+        none_by_proto_seed: Dict[tuple[str, int], float] = {}
+        for row in rows_all:
+            if row.get("method") == "none":
+                none_by_proto_seed[(str(row["protocol"]), int(row["seed"]))] = float(row["mean_final_acc"])
+        for row in rows_all:
+            if row.get("method") in ("raw", "compressed", "generative") and int(row.get("budget_floats_per_class", 0)) == 128:
+                base = none_by_proto_seed.get((str(row["protocol"]), int(row["seed"])))
+                if base is not None:
+                    by_proto_method.setdefault((str(row["protocol"]), str(row["method"])), []).append(
+                        float(row["mean_final_acc"]) - base
+                    )
+        for (proto, meth), diffs in by_proto_method.items():
+            n = len(diffs)
+            eff = float(np.mean(diffs))
+            out.append(
+                ArchitecturalDecisionRecord(
+                    experiment_id=f"c5_cl_{proto}_{meth}_b128_n{n}",
+                    context=RecordContext(
+                        architecture_family="mlp",
+                        task_family="continual_learning",
+                        failure_type="catastrophic_forgetting",
+                        protocol=proto,
+                    ),
+                    intervention=RecordIntervention(
+                        mechanism="constrained_experience_replay",
+                        canonical_action="activate_memory_replay",
+                        parameters={"method": meth, "budget_floats_per_class": 128},
+                    ),
+                    comparison=RecordComparison(baseline="none", n_independent_seeds=n, paired_design=True),
+                    outcomes=_make_outcome(
+                        "mean_final_acc", "accuracy", "performance", eff, False, n, per_seed=diffs if n >= 2 else None
+                    ),
+                    provenance=RecordProvenance(
+                        source_repository=self.SONAPSE_URL,
+                        project_group="SONAPSE-central",
+                        campaign_id="campaign_v",
+                        source_file=str(ws_dir.relative_to(r)),
+                        source_commit=self.SONAPSE_HEAD,
+                        evidence_tier=EvidenceTier.TIER_A if n >= 3 else EvidenceTier.TIER_B,
+                        replication_status=f"c5_cl_{n}_seeds",
+                        outcome_class=OutcomeClass.GENUINE_POSITIVE if eff > 0 else OutcomeClass.GENUINE_NEGATIVE,
+                    ),
+                )
+            )
+        return out
+
+    def _campaign_v_genesis(self) -> List[ArchitecturalDecisionRecord]:
+        """Ingests verbatim Campaign V GenesisEngine controlled multi-generation smoke2/seed files."""
+        r = self.upstream_root
+        ws_dir = r / "data" / "workspaces" / "c5_genesis"
+        if not ws_dir.exists():
+            return []
+        files = sorted(ws_dir.glob("seed_*.json")) or ([ws_dir / "smoke2.json"] if (ws_dir / "smoke2.json").exists() else [])
+        if not files:
+            return []
+        gen_gains: List[float] = []
+        plastic_vs_gen: List[float] = []
+        seeds: List[int] = []
+        rev: Optional[str] = None
+        for f in files:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            rev = d.get("genesis_revision", rev)
+            seeds.append(int(d.get("seed", 0)))
+            by_arm = {row["arm"]: row for row in d.get("rows", [])}
+            if "genetic" in by_arm:
+                ms = by_arm["genetic"].get("train", {}).get("milestones", [])
+                if len(ms) >= 2 and ms[0].get("frozen_heldout") and ms[-1].get("frozen_heldout"):
+                    f0 = float(np.mean([x["mean_food_eaten"] for x in ms[0]["frozen_heldout"]]))
+                    f1 = float(np.mean([x["mean_food_eaten"] for x in ms[-1]["frozen_heldout"]]))
+                    # Relative fractional improvement across controlled generations
+                    gen_gains.append((f1 - f0) / max(1.0, abs(f0)))
+            if "genetic" in by_arm and "plastic" in by_arm:
+                gf = [x["mean_food_eaten"] for x in by_arm["genetic"].get("heldout", []) if x.get("mode") == "frozen"]
+                pf = [x["mean_food_eaten"] for x in by_arm["plastic"].get("heldout", []) if x.get("mode") == "frozen"]
+                if gf and pf:
+                    g_mean, p_mean = float(np.mean(gf)), float(np.mean(pf))
+                    plastic_vs_gen.append((p_mean - g_mean) / max(1.0, abs(g_mean)))
+
+        out: List[ArchitecturalDecisionRecord] = []
+        h = _sha256_file(files[0]) if len(files) == 1 else _sha256_json([_sha256_file(f) for f in files])
+        n = len(files)
+        if gen_gains:
+            eff = float(np.mean(gen_gains))
+            rec = ArchitecturalDecisionRecord(
+                experiment_id=f"c5_genesis_controlled_generational_growth_n{n}",
+                context=RecordContext(
+                    architecture_family="modular_recurrent",
+                    task_family="continual_learning",
+                    failure_type="insufficient_capacity",
+                    protocol="controlled_generations",
+                ),
+                intervention=RecordIntervention(
+                    mechanism="function_preserving_neurogenesis",
+                    canonical_action="add_function_preserving_neurons",
+                    implementation_version=rev,
+                ),
+                comparison=RecordComparison(
+                    baseline="generation_1_founders",
+                    independent_seeds=seeds,
+                    n_independent_seeds=n,
+                    paired_design=True,
+                ),
+                outcomes=_make_outcome(
+                    "mean_food_eaten_delta",
+                    "ecological_foraging",
+                    "performance",
+                    eff,
+                    False,
+                    n,
+                    per_seed=gen_gains if n >= 2 else None,
+                ),
+                provenance=RecordProvenance(
+                    source_repository="https://github.com/kai9987kai/GenesisEngine",
+                    project_group="GenesisEngine",
+                    campaign_id="campaign_v",
+                    source_file=str(files[0].relative_to(r)),
+                    source_commit=rev,
+                    artifact_hash=h,
+                    evidence_tier=EvidenceTier.TIER_A if n >= 3 else EvidenceTier.TIER_B,
+                    replication_status=f"c5_genesis_{n}_seeds",
+                    outcome_class=OutcomeClass.GENUINE_POSITIVE if eff > 0 else OutcomeClass.GENUINE_NULL,
+                ),
+            )
+            if rec.outcomes.standard_error is None:
+                rec.outcomes.standard_error = self.single_seed_sd_proxy or 0.10
+                rec.outcomes.uncertainty = rec.outcomes.standard_error
+            out.append(rec)
         return out
 
     def _campaign_v_recursion(self) -> List[ArchitecturalDecisionRecord]:

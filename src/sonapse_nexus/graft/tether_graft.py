@@ -77,8 +77,14 @@ def apply_verified_tether_graft(
     adapt_steps: int = 14,
     tau_fallback: float = 0.60,
     donor_bank: Optional[PretrainedDonorBank] = None,
+    inhibit_corrupted_core: bool = True,
 ) -> Tuple[AdaptiveConnectome, int]:
-    """Attaches a calibrated specialist graft with TETHER-II raw-anchor disagreement fallback."""
+    """Attaches a calibrated specialist graft with TETHER-II raw-anchor disagreement fallback.
+
+    When ``inhibit_corrupted_core`` is True and cross-channel disagreement between the existing core readout
+    and the calibrated input anchor exceeds 0.45, ``core_readout_gate`` is zeroed so fabricated core logits
+    do not contaminate the repaired prediction pathway.
+    """
     graft_id = f"graft_tether_{len(model.grafts)}"
     ghid = min(24, max(12, model.hidden_dim // 2))
     pathway = GraftedPathway(
@@ -125,15 +131,33 @@ def apply_verified_tether_graft(
     if not ok:
         raise ValueError(f"Graft compatibility failed: {reason}")
 
-    model.grafts[graft_id] = pathway
-    # Dampen damaged core readout slightly when attaching verified replacement pathway
+    # Measure empirical disagreement between existing core readout and calibrated input anchor
     with torch.no_grad():
-        model.V_out.mul_(0.5)
+        x_check = x_adapt[:64]
+        h_core, _ = model.encode_latent(x_check, stateful=False)
+        core_preds = F.linear(h_core, model.V_out, model.b_out).argmax(dim=-1)
+        anchor_preds = pathway.raw_anchor(x_check).argmax(dim=-1)
+        core_disagree = float((core_preds != anchor_preds).float().mean().item())
+
+        if inhibit_corrupted_core and core_disagree > 0.45:
+            # Confirmed common-mode / severe readout corruption: fully silence damaged readout head
+            model.core_readout_gate.fill_(0.0)
+            # Boost graft blend weight to unity since core readout is silenced
+            pathway.blend_logit.fill_(4.0)
+        else:
+            model.core_readout_gate.fill_(0.5)
+            model.V_out.mul_(0.5)
+
+    model.grafts[graft_id] = pathway
     model.metadata.graft_provenance.append(
         GraftProvenanceRecord(
             graft_id=graft_id,
             mechanism="tether_ii_cross_channel_fallback",
-            source_description="Calibrated specialist + raw-pixel disagreement fallback",
+            source_description=(
+                "Calibrated specialist + raw-pixel fallback (corrupted core inhibited)"
+                if (inhibit_corrupted_core and core_disagree > 0.45)
+                else "Calibrated specialist + raw-pixel fallback (0.5 additive blend)"
+            ),
             attached_step=step,
             donor_pretrain_steps=donor_steps_charged,
             has_disagreement_fallback=True,

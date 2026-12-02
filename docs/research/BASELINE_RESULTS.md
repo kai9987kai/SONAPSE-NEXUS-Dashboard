@@ -1,46 +1,62 @@
-# SONAPSE-NEXUS — Primary 8-Arm Lifecycle & Baseline Results
+# SONAPSE-NEXUS — Lifecycle Baseline & 24-Seed Hybrid Confirmatory Results
 
 **Date:** 2026-12-02  
-**Machine-Readable Artifact:** [`reports/benchmarks/seven_arm_lifecycle_results.json`](../../reports/benchmarks/seven_arm_lifecycle_results.json)  
-**Artifact SHA-256:** `968ffd52ec82f90f1d1a5956926b10a9c57d130992504a63002707b5cc76ab78`  
-**Preregistered Seed Panel (`n = 8`):** `[101, 202, 303, 404, 505, 606, 707, 808]`
+**Machine-Readable Artifacts:**
+- Phase-1 8-Seed Benchmark (`seeds 101..808`): [`reports/benchmarks/seven_arm_lifecycle_summary.json`](../../reports/benchmarks/seven_arm_lifecycle_summary.json) (full raw file SHA-256: `968ffd52ec82f90f1d1a5956926b10a9c57d130992504a63002707b5cc76ab78`)
+- **Phase-2 24-Seed Hybrid Confirmatory Ablation (`seeds 1001..1024`):** [`reports/benchmarks/hybrid_24seed_ablation_results.json`](../../reports/benchmarks/hybrid_24seed_ablation_results.json) (SHA-256: `f040e7e7282c665097aec09aca6e0f56b991fe8d1a15d26e8c2f19509ad46108`)
 
 ---
 
-## 1. Experimental Summary (`decisive_lifecycle`)
+## 1. Phase-2 Confirmatory Study (`n = 24` Disjoint Seeds `1001..1024`)
 
-Each seed initialises all 8 arms with identical `AdaptiveConnectome` weights (`hidden_dim = 24`, `2,386` parameters, `sparsity = 0.25`), identical minibatch sequences across 3 domain-incremental optical-digit tasks (`canonical`, `90°-rotated`, `inverted-permuted`; `45` steps/phase, batch `32`), identical replay ceiling (`1,280` floats), identical parameter cap (`32,768`), identical adaptation step budget (`84` steps), and an identical acute `common_mode_failure` lesion at the start of Phase 3 followed by `30` recovery steps. All accuracies below are evaluated strictly on the held-out `sealed_test_split`.
+Following the Phase-1 `8`-seed study (Section 3 below), which revealed (i) a retention gap between delayed-replay `Arm D` (`0.3673`) and continuous step-0 `reservoir` replay `Arm H` (`0.4519`), (ii) residual `-4/+6` fabricated bias leakage through `0.5` core readout blending during common-mode grafting, and (iii) insufficient statistical power (`n = 8`, $p = 0.281$) between authentic (`Arm D`) and permuted (`Arm F`) evidence, we executed a preregistered **`24`-seed paired hybrid ablation** on completely disjoint seeds (`1001–1024`).
 
-| Arm | Policy Mode | Final Composite Acc (Mean ± SD) | Pre-Damage Acc | Damaged Acc | Final Task-2 Acc | Old-Task Retention Ratio | BWT | Tx Attempted / Committed | Wasted Adapt Steps |
+All hybrid arms (`H`, `B_hyb`, `C_hyb`, `F_hyb`, `G_hyb`, `I`, `J`) share identical step-0 `reservoir` replay (`1,280` floats), identical initial `AdaptiveConnectome` parameters (`2,386` params), identical minibatch streams, identical `84`-step adaptation budgets, and identical `core_readout_gate` damaged-head inhibition when cross-channel disagreement exceeds `0.45`.
+
+### 1.1 24-Seed Arm Summary (`sealed_test_split`)
+
+| Arm | Policy & Substrate | Final Composite Acc (Mean ± SD) | Pre-Damage Acc | Damaged Acc | Final Task-2 Acc | Old-Task Retention Ratio | Task-2 Rel. Recovery $R$ | Tx Attempted / Committed | Wasted Adapt Steps |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **A** | `static` (Fixed Baseline) | `0.21269 ± 0.08704` | 0.35417 | 0.09861 | 0.28917 | 0.20304 | −0.68569 | 0.00 / 0.00 | 0.00 |
-| **B** | `random_compatible` | `0.20398 ± 0.08983` | 0.47639 | 0.09861 | 0.26111 | 0.20661 | −0.67236 | 7.75 / 2.75 | 50.25 |
-| **C** | `manual_rules` | `0.20509 ± 0.08996` | 0.44398 | 0.09861 | 0.20222 | 0.23662 | −0.66111 | 9.13 / 2.13 | 48.00 |
-| **D** | **`evidence_guided`** | **`0.35463 ± 0.09416`** | 0.45620 | 0.19315 | 0.40083 | 0.36727 | −0.56764 | 6.88 / 2.25 | 50.50 |
-| **E** | `evidence_plus_simulation` | `0.34093 ± 0.08161` | 0.47407 | **0.24000** | **0.46945** | 0.30412 | −0.62736 | 3.00 / 1.63 | **18.50** |
-| **F** | `shuffled_evidence` | `0.29259 ± 0.16473` | 0.47000 | 0.14435 | 0.39000 | 0.26981 | −0.65667 | 7.25 / 3.88 | 34.00 |
-| **G** | `online_only` (Tabula-Rasa UCB) | `0.11435 ± 0.02508` | **0.52000** | 0.09861 | 0.14861 | 0.10791 | −0.80389 | 9.13 / 4.13 | 30.50 |
-| **H** | `conventional_cl_baseline` (Reservoir Replay) | `0.34102 ± 0.07092` | 0.50648 | 0.09861 | 0.29056 | **0.45188** | **−0.44278** | 0.00 / 0.00 | 0.00 |
+| **A** | `static` (`replay=none`) | `0.22954 ± 0.06978` | 0.36071 | 0.10102 | 0.34093 | 0.20208 | 0.89677 | 0.00 / 0.00 | 0.00 |
+| **H** | `conventional_cl_baseline` (`step-0 reservoir`, no governor) | `0.34093 ± 0.05659` | 0.51398 | 0.10102 | 0.28426 | 0.45560 | 0.72928 | 0.00 / 0.00 | 0.00 |
+| **D_v1** | `v0.1.0 evidence_guided` (`delayed compressed`, `0.5` additive graft) | `0.33126 ± 0.10023` | 0.44352 | **0.21031** | 0.34750 | 0.35762 | 0.68764 | 1.63 / 1.33 | 3.92 |
+| **B_hyb** | `random_compatible` (`step-0 reservoir` + head inhibition) | `0.31784 ± 0.10653` | 0.52593 | 0.14133 | 0.32602 | 0.38082 | 0.60599 | 7.88 / 3.38 | 47.33 |
+| **C_hyb** | `manual_rules` (`step-0 reservoir` + head inhibition) | `0.31275 ± 0.08096` | 0.54799 | 0.10102 | 0.22093 | 0.43063 | 1.60816* | 9.54 / 4.04 | 36.50 |
+| **F_hyb** | `shuffled_evidence` (`step-0 reservoir` + head inhibition) | `0.35614 ± 0.07555` | 0.48250 | 0.15796 | 0.32046 | 0.44855 | 0.70746 | 2.13 / 1.33 | 8.00 |
+| **G_hyb** | `online_only` UCB (`step-0 reservoir` + head inhibition) | `0.11352 ± 0.04014` | **0.60191** | 0.10102 | 0.11481 | 0.13113 | 0.03720 | 9.13 / 4.88 | 26.00 |
+| **I** | **`hybrid_evidence_guided` (`step-0 reservoir` + head inhibition)** | **`0.40185 ± 0.07918`** | 0.49972 | 0.18796 | **0.36278** | **0.49767** | **0.97035** | 2.42 / 1.67 | **9.00** |
+| **J** | `hybrid_evidence_plus_simulation` (`Arm I` + `NEXUS-RECURSION`) | **`0.40185 ± 0.07918`** | 0.49972 | 0.18796 | **0.36278** | **0.49767** | **0.97035** | 2.42 / 1.67 | **9.00** |
+
+*(\*`C_hyb` mean `relative_recovery_task2` is skewed by one small-denominator seed where pre-damage Task-2 accuracy had already been depressed by manual EWC anchoring; overall `relative_recovery_all` for `C_hyb` is `0.47855` vs **`0.74769`** for `Arm I`.)*
 
 ---
 
-## 2. Predeclared Paired Contrasts (`final_composite_accuracy`)
+### 1.2 24-Seed Predeclared Contrasts & Holm-Bonferroni Family (`alpha = 0.05`)
 
-| Contrast | Mean Diff ($\bar{\Delta}$) | 95% Bootstrap CI | Hedges' $g_z$ | Exact Perm $p$ | Wilcoxon $p$ | Holm $p$ (H1) | Wins / Ties / Losses | Verdict |
-|---|---:|---|---:|---:|---:|---:|---|---|
-| **D − C (`evidence − manual`)** | **+0.14954** | `[+0.08147, +0.22371]` | 1.2053 | 0.007812 | 0.007812 | **0.023436** | `8 / 0 / 0` | **Confirmed (H1)** |
-| **D − A (`evidence − fixed`)** | **+0.14194** | `[+0.07083, +0.21601]` | 1.1320 | 0.015625 | 0.015625 | **0.031250** | `7 / 0 / 1` | **Confirmed (H1)** |
-| **D − B (`evidence − random`)** | **+0.15065** | `[+0.07037, +0.23537]` | 1.0484 | 0.023438 | 0.023438 | **0.031250** | `7 / 0 / 1` | **Confirmed (H1)** |
-| **D − G (`evidence − online_only`)** | **+0.24028** | `[+0.18213, +0.29509]` | 2.4194 | 0.007812 | 0.007812 | — | `8 / 0 / 0` | **Confirmed (H3)** |
-| **D − F (`evidence − shuffled`)** | +0.06204 | `[−0.03667, +0.15833]` | 0.3623 | 0.281250 | 0.218750 | — | `5 / 1 / 2` | **Directional, non-sig ($n=8$)** |
-| **D − H (`evidence − conv_replay`)** | +0.01361 | `[−0.04945, +0.07714]` | 0.1233 | 0.671875 | 0.546875 | — | `5 / 0 / 3` | **Null on mean; trade-off** |
-| **E − D (`sim+evid − evidence` acc)** | −0.01370 | `[−0.06426, +0.03871]` | −0.1543 | 0.609375 | 0.640625 | — | `4 / 0 / 4` | **Null on accuracy** |
-| **E − D (`wasted_adaptation_steps`)** | **−32.000** | `[−48.500, −15.250]` | −1.1115 | **0.015625** | 0.015625 | — | `1 / 0 / 7` (lower=better) | **63.4% waste reduction** |
+Every single one of the 7 predeclared primary contrasts for **`Arm I` (`hybrid_evidence_guided`)** survives step-down Holm-Bonferroni correction:
+
+| Contrast (`n = 24` Paired Seeds) | Mean Diff ($\bar{\Delta}$) | 95% Bootstrap CI | Hedges' $g_z$ | Perm $p$ (50k) | Wilcoxon $p$ | **Holm-Adjusted $p$** | Wins / Ties / Losses |
+|---|---:|---|---:|---:|---:|---:|---|
+| **`I − A` (`hybrid_evid − static`)** | **`+0.17231`** | `[+0.13188, +0.21265]` | `1.5947` | `0.00002` | `< 0.00001` | **`0.00014` (Sig)** | `24 / 0 / 0` |
+| **`I − G_hyb` (`hybrid_evid − online_only`)** | **`+0.28833`** | `[+0.25336, +0.32188]` | `3.1760` | `0.00002` | `< 0.00001` | **`0.00014` (Sig)** | `24 / 0 / 0` |
+| **`I − C_hyb` (`hybrid_evid − manual_rules`)** | **`+0.08910`** | `[+0.05127, +0.12562]` | `0.9088` | `0.00022` | `0.000239` | **`0.00110` (Sig)** | `19 / 0 / 5` |
+| **`I − H` (`hybrid_evid − conv_reservoir_cl`)** | **`+0.06093`** | `[+0.02796, +0.09478]` | `0.6925` | `0.00252` | `0.002319` | **`0.01008` (Sig)** | `12 / 10 / 2` |
+| **`I − B_hyb` (`hybrid_evid − random`)** | **`+0.08401`** | `[+0.02985, +0.14084]` | `0.5717` | `0.00646` | `0.007921` | **`0.01938` (Sig)** | `19 / 0 / 5` |
+| **`I − F_hyb` (`hybrid_evid − shuffled_evid`, H2)** | **`+0.04571`** | `[+0.01639, +0.07907]` | `0.5460` | `0.00650` | `0.006714` | **`0.01938` (Sig)** | `13 / 9 / 2` |
+| **`I − D_v1` (`hybrid v0.2 − v0.1.0 Arm D`)** | **`+0.07059`** | `[+0.01978, +0.12062]` | `0.5224` | `0.01586` | `0.021127` | **`0.01938` (Sig)** | `17 / 0 / 7` |
+
+### 1.3 Targeted Mechanism-Decomposition Contrasts (`n = 24`)
+
+| Secondary Endpoint Contrast | Mean Diff ($\bar{\Delta}$) | 95% Bootstrap CI | Hedges' $g_z$ | Perm $p$ | Wilcoxon $p$ | Interpretation |
+|---|---:|---|---:|---:|---:|---|
+| `I − H` (`old_task_retention_ratio`) | **`+0.04208`** | `[+0.01172, +0.07292]` | `0.5229` | `0.01382` | `0.01660` | Eliminates `v0.1.0` retention deficit; bounded `8%` subgraph freeze + `reservoir` beats `reservoir` alone. |
+| `I − D_v1` (`old_task_retention_ratio`) | **`+0.14005`** | `[+0.07837, +0.20284]` | `0.8384` | `0.00044` | `0.00096` | `+14.01 pp` retention gain from step-0 `reservoir` replay. |
+| `I − H` (`final_task2_accuracy` post-damage) | **`+0.07852`** | `[+0.03213, +0.12695]` | `0.6232` | `0.00398` | `0.00525` | Disagreement-triggered Tether grafting rescues post-damage task performance (`R = 97.0%`). |
+| `J − I` (`composite_acc` & `wasted_steps`) | `0.00000` | `[0.00000, 0.00000]` | `0.0000` | `1.00000` | `null` (`24` ties) | Stricter OOD shrinkage (`ood <= 0.42`) already cut `Arm I` wasted steps to `9.0`, leaving zero unstable proposals for `Arm J` to veto. |
 
 ---
 
-## 3. Key Takeaways
+## 2. Phase-1 Exploratory/Initial 8-Seed Results (`seeds 101..808`, Preserved for Lineage)
 
-1. **H1 & H3 Pass Rigorously:** Historical NEXUS evidence (`Arm D`) significantly outperforms Fixed (`Arm A`), Random (`Arm B`), Manual Textbook Rules (`Arm C`), and Online-Only Bandit Exploration (`Arm G`).
-2. **Comparison Against Strong Conventional Continual Learning (`Arm H`):** Standard reservoir replay active from step 1 (`Arm H`) achieves `0.3410` composite accuracy—statistically tied with `Arm D` (`0.3546`)! Decomposing the phases reveals why: `Arm H` retains earlier tasks better (`0.4519` vs `0.3673`) because `Arm D` began without replay until forgetting was diagnosed, whereas `Arm D` and `Arm E` achieve substantially higher post-damage Task 2 accuracy (`0.4008` and `0.4695` vs `0.2906`) via verified specialist grafting.
-3. **Aspirational Threshold Check (Section 23):** Neither `Arm D` nor `Arm H` reached the aspirational `90%` old-task retention target under the tight `1,280`-float (`20` raw `8×8` digit equivalents) cap (`Arm H` reached `45.2%`, `Arm D` `36.7%`). On adaptation compute efficiency, `Arm E` reduced wasted candidate adaptation steps by `63.4%` (`18.5` vs `50.5`, exceeding the `30%` cost-reduction target relative to unscreened search).
+In the initial `v0.1.0` 8-seed run (`Arms A–H` without step-0 replay in `Arm D` and with `0.5` additive readout blending):
+- `Arm D` (`0.35463 ± 0.09416`) beat `Arm A` (`0.21269`, Holm $p = 0.0313$), `Arm B` (`0.20398`, Holm $p = 0.0313`), `Arm C` (`0.20509`, Holm $p = 0.0234`), and `Arm G` (`0.11435`, $p = 0.0078$), tied `Arm H` (`0.34102`, $p = 0.672$), showed a non-significant `+0.06204` directional lead over `Arm F` (`0.29259`, $p = 0.281$), and `Arm E` reduced wasted adaptation steps by `-32.0` (`18.5` vs `50.5`, $p = 0.0156$) under looser `ood <= 0.62` candidate filtering. Both the Phase-1 limitations (`Arm D vs Arm H` and `Arm D vs Arm F`) are now decisively resolved by the `24`-seed `Arm I` hybrid evaluation above.

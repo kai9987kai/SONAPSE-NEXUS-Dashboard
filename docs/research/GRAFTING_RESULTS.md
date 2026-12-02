@@ -1,21 +1,21 @@
-# SONAPSE-NEXUS — Neural Grafting & Compatibility Results
+# SONAPSE-NEXUS — Neural Grafting & Readout-Inhibition Results
 
 **Date:** 2026-12-02  
-**Primary Artifacts:** [`reports/benchmarks/common_mode_grafting_results.json`](../../reports/benchmarks/common_mode_grafting_results.json), [`reports/benchmarks/seven_arm_lifecycle_results.json`](../../reports/benchmarks/seven_arm_lifecycle_results.json)
+**Primary Artifacts:** [`reports/benchmarks/common_mode_grafting_24seed_results.json`](../../reports/benchmarks/common_mode_grafting_24seed_results.json), [`reports/benchmarks/hybrid_24seed_ablation_results.json`](../../reports/benchmarks/hybrid_24seed_ablation_results.json)
 
 ---
 
-## 1. Summary of Grafting Strategies Tested
+## 1. Comparative Evaluation of Grafting Variants (`n = 24` Seeds)
 
-`NEXUS-GRAFT` (`src/sonapse_nexus/graft/tether_graft.py`) enforces structural shape verification, numerical finiteness, logit-norm bounds (`std <= 50.0`), donor step accounting (`pretrained_donor_steps`), and interface calibration before `NEXUS-VALIDATOR` commits any graft.
-
-| Strategy | Interface Calibration | Disagreement Fallback | Post-Lesion Recovery (`n=8`) | Lifecycle Behaviour |
-|---|---|---|---:|---|
-| `uncalibrated_direct_graft` | None (dimension-matched random/permuted readout) | Disabled | `0.10056 ± 0.00486` (`R = -0.0004`) | Consistently rolled back by `NEXUS-VALIDATOR` in `Arm B` & `Arm C`, wasting adaptation budget when attempted. |
-| `verified_tether_fallback_graft` | `16` Adam steps on interface + `raw_anchor` (`tau = 0.60`) | Enabled | **`0.73944 ± 0.07426` (`R = 0.7929`)** | Selected by `Arm D` and `Arm E` upon Phase 3 lesion; lifts Task 2 final sealed accuracy to `0.4008` (`Arm D`) and `0.4695` (`Arm E`) vs `0.2892` (`Arm A`). |
+| Grafting Variant | Interface Calibration | Disagreement Fallback | Corrupted Core Readout Handling | Post-Lesion Sealed Acc (`n=24`) | Relative Recovery $R$ |
+|---|---|---|---:|---:|---:|
+| `uncalibrated_direct_graft` | None | Disabled | Additive | `0.10019 ± 0.00261` | `0.00000` |
+| `verified_tether_additive_0.5_graft` (`v0.1.0`) | `16` Adam steps | Enabled (`tau=0.60`) | Blended (`0.5 * core + graft`) | `0.72630 ± 0.13197` | `0.78132` |
+| **`verified_tether_fallback_graft` (`v0.2`)** | `16` Adam steps | Enabled (`tau=0.60`) | **Silenced (`core_readout_gate = 0.0` when disagree `> 0.45`)** | **`0.91435 ± 0.01419`** | **`1.01582`** |
 
 ---
 
-## 2. Donor Pretraining Cost Accounting
+## 2. Key Engineering & Scientific Conclusions
 
-Per Section 11 ("Do not treat checkpoint reuse as cost-free intelligence"), every invocation of `PretrainedDonorBank` charges `35` historical donor training steps to `ResourceLedger.pretrained_donor_steps`. Across single-task acute recovery where fresh labelled examples are immediately available, scratch retraining (`16` total steps, `0.8317` acc) is more compute-efficient than donor-assisted additive grafting (`51` total steps, `0.7394` acc). Grafting is justified specifically when preserving an existing connectome's surviving sub-pathways or transferring pre-learned features without wiping `lock_W`-protected weights, provided the damaged readout pathway is fully inhibited rather than blended at `0.5` weight.
+1. **Pathway Inhibition Is Essential Alongside Pathway Attachment:** Attaching a calibrated replacement module (`GraftedPathway`) without silencing a high-confidence corrupted readout head leaves destructive interference active (`0.7263`). Empirically gating `core_readout_gate = 0.0` upon confirmed cross-channel disagreement (`> 0.45`) recovers `0.9144` (`+18.81 pp`, `24/24` seeds) while preserving the underlying `W_rec` and `U_in` connectome tensors for multi-task retention (`0.4977` retention ratio in `Arm I`).
+2. **Historical Cost Transparency:** Every `PretrainedDonorBank` graft logs `35` donor pretraining steps in `ResourceLedger.pretrained_donor_steps` (`51` total steps including `16` interface calibration updates).

@@ -1,4 +1,4 @@
-# SONAPSE-NEXUS — Future Research Directions & Prioritised Next Experiments
+# SONAPSE-NEXUS — Future Research Directions & Next Scientific Actions
 
 **Date:** 2026-12-02  
 
@@ -6,19 +6,15 @@
 
 ## 1. Single Highest-Priority Next Experiment
 
-**Ingest Completed Campaign V Multi-Seed Panels & Test Cross-Substrate Evidence Transfer on Unseen Continual Vision/Control Tasks (`CIFAR-100` / `ONEIRIS` Arena Suite):**
+**Cross-Substrate Generalisation on Partial-Observability Continuous Control & Low-Fidelity Auxiliary Channels (Testing Progression Level 5–6):**
 
-Once the active upstream NEXUS worker finishes its 62 queued jobs—specifically the preregistered `16`-seed `Evo-OMEGA` lesion-repair study, the `7`-seed `TETHER-II` common-mode panel, the `10`-seed matched-float constrained-replay panel, and the `20`-seed `RECURSION` dynamics panel—re-run `nexus-agent build-evidence-index` and evaluate whether upgrading those `Tier B` pilot priors to `Tier A` multi-seed posteriors measurably reduces `NEXUS-GOVERNOR` predictive uncertainty $\sigma(a \mid s)$ and improves intervention acceptance precision on a **held-out non-digit substrate** (e.g., continual 2D embodied control with partial observability).
+With the `24`-seed hybrid ablation (`Arm I`, `hybrid_24seed_ablation_results.json`) having statistically resolved both the continuous-replay retention gap (`I − H`: `+6.09 pp` composite accuracy, Holm $p = 0.0101$; `+4.21 pp` retention, $p = 0.0138$) and the shuffled-evidence causal attribution gap (`I − F_hyb`: `+4.57 pp`, Holm $p = 0.0194$) on transformed `8×8` optical digits, the decisive remaining uncertainty is **domain transfer beyond low-dimensional digit classification**:
+1. Evaluate `Arm I` vs `Arm H` and `Arm F_hyb` on a **sequential 2D embodied sensorimotor control suite** (`ChangingNavigationArena` / `ONEIRIS` checkpoints once the `52` remaining upstream worker jobs complete), where observations are continuous egocentric sensor rays and no `95%`-accurate linear pixel shortcut exists.
+2. Degrade the TETHER-II auxiliary verification anchor systematically (`90%` $\to$ `70%` $\to$ `50%` standalone accuracy) to identify the exact auxiliary-channel fidelity threshold below which `core_readout_gate` disagreement inhibition (`> 0.45`) produces false-positive head silencing.
 
 ---
 
-## 2. Targeted Follow-Up Investigations (Ordered by Uncertainty Reduction)
+## 2. Secondary Follow-Ups
 
-1. **Common-Mode Failure Without Clean Raw-Input Shortcuts:**
-   - In `TETHER-II` and `SONAPSE-NEXUS` Environment C, raw `8×8` linear anchors easily separate digits. Test disagreement-triggered recovery on tasks where the auxiliary verification channel has *substantially lower* standalone accuracy (`~50–65%`, e.g., coarse spatial energy or temporal consistency invariant) to establish the minimum auxiliary channel fidelity required for reliable common-mode detection.
-2. **Causal Isolation of Neurogenesis vs Data Coverage (`Supermix v89` on `v93` Corpus):**
-   - Upstream Campaign IV showed `supermix-v93`'s `+18.4` pt jump over `v89` is concentrated on 11 newly added corpus task families while its 4 CNS fly-connectome gates are inert (`209/210` identical outputs). Executing the `v89` fixed architecture on the exact `v93` corpus mix remains essential before crediting layer/expert neurogenesis in large specialist models.
-3. **Closed-Loop Amortised Cost of Internal Simulation (`Arm E` vs `Arm D`):**
-   - Quantify the exact regime boundary (candidate adaptation cost $C_{\text{adapt}}$ vs surrogate dry-run cost $C_{\text{sim}}$) where `NEXUS-RECURSION` pre-screening saves net wall-clock compute. When empirical candidate rollbacks are cheap (`< 15` gradient steps), direct transactional validation (`Arm D`) is already fast; simulation pre-screening is expected to yield net compute savings primarily when candidate fine-tuning costs `10^2–10^4` steps.
-4. **Contextual Bandit Meta-Learning Over Larger Cross-Repository Corpora:**
-   - Expand `UpstreamNexusAdapter` as the `197` designed depth-gap protocols execute, testing hierarchical Empirical Bayes shrinkage across `(architecture_family, failure_type)` clusters once `> 200` independent multi-seed comparative contrasts share standardised holdout units.
+1. **Re-Run `nexus-agent build-evidence-index` After Upstream Worker Queue Drains (`52` Jobs Remaining):** `UpstreamNexusAdapter` already dynamically aggregates `data/workspaces/c5_tether2/seed_*.json`, `c5_cl/*.json`, and `c5_genesis/*.json`, automatically promoting `Tier B` pilots to `Tier A` multi-seed posteriors as soon as the worker finishes them.
+2. **Test `NEXUS-RECURSION` (`Arm J`) Under High-Cost Candidate Regimes (`10^2–10^3` Adaptation Steps):** In `v0.2`, strict OOD gating (`ood <= 0.42`) reduced `Arm I` wasted steps to `9.0`, leaving zero unstable candidates for `Arm J` to veto (`J ≡ I`). Evaluating `Arm J` when multiple `Tier B` structural expansions compete on unseen dynamical regimes will establish whether learned dynamical surrogates can achieve **Level 5** (`Predictive Self-Reconstruction`).

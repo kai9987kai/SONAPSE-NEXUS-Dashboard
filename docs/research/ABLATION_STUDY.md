@@ -1,20 +1,23 @@
 # SONAPSE-NEXUS — Controlled Architectural & Governor Ablation Study
 
 **Date:** 2026-12-02  
-**Source Artifacts:** [`reports/benchmarks/seven_arm_lifecycle_results.json`](../../reports/benchmarks/seven_arm_lifecycle_results.json), [`reports/benchmarks/evidence_transfer_results.json`](../../reports/benchmarks/evidence_transfer_results.json)
+**Source Artifacts:**
+- 24-Seed Hybrid Confirmatory Ablation (`seeds 1001..1024`): [`reports/benchmarks/hybrid_24seed_ablation_results.json`](../../reports/benchmarks/hybrid_24seed_ablation_results.json)
+- 8-Seed Phase-1 Lifecycle Study (`seeds 101..808`): [`reports/benchmarks/seven_arm_lifecycle_summary.json`](../../reports/benchmarks/seven_arm_lifecycle_summary.json)
 
 ---
 
-## 1. Component Contribution Decomposition (`n = 8` Paired Seeds)
+## 1. 24-Seed Single-Factor Attribution Matrix (`seeds 1001..1024`)
 
-The 8-arm experimental matrix isolates each architectural component of `SONAPSE-NEXUS` one factor at a time:
+Each paired contrast isolates exactly one architectural or informational factor while holding seed, minibatch order, parameter budget (`32,768`), memory budget (`1,280` floats), and operator parity identical:
 
-| Ablation Question | Treatment vs Ablated Control | Primary Metric Change | $p$-value | Scientific Attribution |
-|---|---|---:|---:|---|
-| **Value of any adaptation vs static** | `Arm D` (`evidence_guided`) vs `Arm A` (`static`) | **`+0.14194`** composite acc | `0.0156` | Reversible interventions + replay/grafting prevent catastrophic failure (`7/8` seeds). |
-| **Value of empirical selection vs blind search** | `Arm D` vs `Arm B` (`random_compatible`) | **`+0.15065`** composite acc | `0.0234` | Transactional validation alone (`Arm B`, `0.2040`) cannot rescue random intervention waste (`7/8` seeds). |
-| **Value of empirical evidence vs textbook heuristics** | `Arm D` vs `Arm C` (`manual_rules`) | **`+0.14954`** composite acc | `0.0078` | Avoids EWC-first forgetting rules and confidence-only common-mode recomputation (`8/8` seeds). |
-| **Value of historical priors vs tabula-rasa online learning** | `Arm D` vs `Arm G` (`online_only`) | **`+0.24028`** composite acc | `0.0078` | Cold-start bandit exploration (`Arm G`, `0.1144`) exhausts budget on harmful structural options before damage (`8/8` seeds). |
-| **Value of authentic evidence mapping vs shuffled evidence** | `Arm D` vs `Arm F` (`shuffled_evidence`) | `+0.06204` acc (`SD: 0.094 vs 0.165`) | `0.2813` | `NEXUS-VALIDATOR` + OOD abstention lifts `Arm F` to `0.2926`, while authentic priors add `+6.2 pp` mean gain and halve seed variance (`n=8` underpowered for significance). |
-| **Value of internal simulation pre-screening** | `Arm E` (`evidence+sim`) vs `Arm D` | `−0.01370` acc / **`−32.00` wasted steps** | `0.6094` / **`0.0156`** | `NEXUS-RECURSION` leaves mean accuracy unchanged while cutting wasted adaptation steps by **`63.4%`**. |
-| **Value of governor vs continuous reservoir replay** | `Arm D` vs `Arm H` (`conventional_cl_baseline`) | `+0.01361` mean / **`+0.11027` Task-2 post-damage** / `−0.08461` old retention | `0.6719` | Continuous replay from step 1 (`Arm H`) beats delayed replay on retention (`0.4519` vs `0.3673`), while `Arm D` beats `Arm H` on post-lesion Task 2 recovery (`0.4008` vs `0.2906`). |
+| Factor Isolated | Paired Contrast (`n = 24`) | Composite Acc $\bar{\Delta}$ (95% CI) | Raw $p$ / **Holm $p$** | Causal Conclusion |
+|---|---|---|---|---|
+| **1. Evidence-guided reconstruction on top of continuous replay** | `I − H` (`hybrid_evid − reservoir_cl`) | **`+0.06093`** (`[+0.0280, +0.0948]`) | `0.00252` / **`0.01008`** | Improves *both* old-task retention (`+0.0421`, $p=0.0138$) and post-damage Task-2 accuracy (`+0.0785`, $p=0.0040$). |
+| **2. Authentic vs permuted NEXUS empirical evidence (H2)** | `I − F_hyb` (`hybrid_evid − shuffled_evid`) | **`+0.04571`** (`[+0.0164, +0.0791]`) | `0.00650` / **`0.01938`** | Proves statistically (`13W/9T/2L`) that accurate historical mechanism-context attribution adds significant lift beyond transactional validation alone. |
+| **3. Step-0 `reservoir` + head inhibition vs `v0.1.0` `Arm D`** | `I − D_v1` (`v0.2 − v0.1.0`) | **`+0.07059`** (`[+0.0198, +0.1206]`) | `0.01586` / **`0.01938`** | Raises old-task retention by **`+14.01 pp`** (`0.3576 → 0.4977`, $p=0.00044$) and overall composite accuracy by `+7.06 pp`. |
+| **4. Empirical utility vs uniform random compatible mutations** | `I − B_hyb` (`hybrid_evid − random`) | **`+0.08401`** (`[+0.0299, +0.1408]`) | `0.00646` / **`0.01938`** | Cuts wasted adaptation steps by **`81.0%`** (`9.0` vs `47.33`) and wins `19/24` seeds. |
+| **5. Empirical utility vs textbook heuristic rules** | `I − C_hyb` (`hybrid_evid − manual_rules`) | **`+0.08910`** (`[+0.0513, +0.1256]`) | `0.00022` / **`0.00110`** | Avoids EWC plasticity drag and overconfident `confidence_gated_recompute` (`19/24` wins). |
+| **6. Historical priors vs tabula-rasa online UCB bandit (H3)** | `I − G_hyb` (`hybrid_evid − online_only`) | **`+0.28833`** (`[+0.2534, +0.3219]`) | `0.00002` / **`0.00014`** | `24/24` wins; cold-start online exploration commits locally attractive single-task mutations that destroy multi-task & damage resilience. |
+| **7. Full adaptive system vs fixed connectome** | `I − A` (`hybrid_evid − static`) | **`+0.17231`** (`[+0.1319, +0.2127]`) | `0.00002` / **`0.00014`** | `24/24` wins across domain shifts and common-mode damage. |
+| **8. Internal simulation under strict vs loose OOD filtering (H6)** | `J − I` (`v0.2`, `ood <= 0.42`) vs `E − D` (`v0.1.0`, `ood <= 0.62`) | `0.0` wasted steps (`v0.2`) vs **`−32.0` wasted steps** (`v0.1.0`, $p=0.0156$) | `1.0000` (`v0.2`) / **`0.0156`** (`v0.1.0`) | Internal simulation saves `63.4%` wasted adaptation compute when candidate filtering is broad (`v0.1.0`), and becomes redundant (`J ≡ I`) once strict OOD shrinkage (`ood <= 0.42`) already restricts proposals to high-confidence stable actions (`9.0` wasted steps). |

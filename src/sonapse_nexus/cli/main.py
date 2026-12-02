@@ -22,6 +22,7 @@ from sonapse_nexus.environments.suite import SequentialLifecycleEnvironment
 from sonapse_nexus.evaluation.benchmark import (
     run_common_mode_grafting_study,
     run_continual_memory_study,
+    run_hybrid_24seed_ablation,
     run_lifecycle_arm,
     run_recursion_and_oneiris_study,
     run_seven_arm_benchmark,
@@ -249,6 +250,10 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
         res = run_seven_arm_benchmark(seeds=seeds, upstream_root=upstream)
         if "D" in res.get("runs", {}) and res["runs"]["D"]:
             _write_inspector_bundle(res["runs"]["D"][0], Path.cwd())
+    elif proto == "hybrid_24seed":
+        res = run_hybrid_24seed_ablation(seeds=seeds, upstream_root=upstream)
+        if "sample_run_I_first_seed" in res:
+            _write_inspector_bundle(res["sample_run_I_first_seed"], Path.cwd())
     elif proto == "continual_learning":
         res = run_continual_memory_study(seeds=seeds)
     elif proto == "common_mode_failure":
@@ -409,6 +414,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=[
             "decisive_mve",
             "all_arms",
+            "hybrid_24seed",
             "continual_learning",
             "common_mode_failure",
             "structural_plasticity",

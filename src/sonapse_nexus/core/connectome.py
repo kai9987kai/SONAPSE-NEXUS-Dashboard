@@ -188,6 +188,8 @@ class AdaptiveConnectome(nn.Module):
 
         # Region gain mask (per-neuron multiplier for pathway inhibition / lesions)
         self.register_buffer("neuron_gain", torch.ones(self.hidden_dim))
+        # Readout gate (1.0 = active, 0.0 = fully inhibited when cross-channel disagreement confirms head corruption)
+        self.register_buffer("core_readout_gate", torch.tensor(1.0))
 
         # Hard parameter lock masks (True = frozen)
         self.register_buffer("lock_W", torch.zeros(self.hidden_dim, self.hidden_dim, dtype=torch.bool))
@@ -326,7 +328,7 @@ class AdaptiveConnectome(nn.Module):
                 disagreement_rates.append(g_stats["disagreement_rate"])
                 fallback_rates.append(g_stats["fallback_use_rate"])
                 # Cross-check core vs graft raw-anchor when core itself was damaged
-            total_logits = 0.5 * core_logits + graft_sum
+            total_logits = self.core_readout_gate * core_logits + graft_sum
         else:
             total_logits = core_logits
 
@@ -433,6 +435,7 @@ class AdaptiveConnectome(nn.Module):
                 "parameter_count": self.parameter_count(),
                 "active_synapses": self.active_synapse_count(),
                 "locked_fraction": round(float(self.lock_W.float().mean().item()), 4),
+                "core_readout_gate": round(float(self.core_readout_gate.item()), 4),
                 "graft_ids": list(self.grafts.keys()),
                 "neurons": [n.model_dump() for n in self.metadata.neurons],
                 "regions": [r.model_dump() for r in self.metadata.regions],

@@ -96,3 +96,25 @@ def test_graft_compatibility_and_checkpoint_sha256_integrity(tmp_path: Path) -> 
     npz_file.write_bytes(bytes(raw))
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         AdaptiveConnectome.load_checkpoint(tmp_path, tag="v1")
+
+
+def test_disagreement_confirmed_damaged_head_inhibition() -> None:
+    from sonapse_nexus.environments.suite import SequentialLifecycleEnvironment
+    from sonapse_nexus.graft.tether_graft import (
+        PretrainedDonorBank,
+        apply_verified_tether_graft,
+        inject_connectome_damage,
+    )
+    from sonapse_nexus.resources.budget import ResourceLedger, ResourceLimits
+
+    env = SequentialLifecycleEnvironment(seed=42)
+    t0 = env.tasks[0]
+    model = AdaptiveConnectome(input_dim=64, hidden_dim=24, output_dim=10, seed=42)
+    inject_connectome_damage(model, mode="common_mode_failure", seed=42)
+
+    ledger = ResourceLedger(limits=ResourceLimits(max_adaptation_steps=20))
+    donor = PretrainedDonorBank(input_dim=64, hidden_dim=16, output_dim=10, seed=42)
+    apply_verified_tether_graft(
+        model, t0.x_train, t0.y_train, ledger=ledger, adapt_steps=12, donor_bank=donor, inhibit_corrupted_core=True
+    )
+    assert float(model.core_readout_gate.item()) == 0.0

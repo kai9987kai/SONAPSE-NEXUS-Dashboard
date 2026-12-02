@@ -96,7 +96,7 @@ class CandidateValidator:
         within_limits = candidate.parameter_count() <= ledger.limits.max_parameters
 
         delta = cand_comp - ref_comp
-        threshold = 0.002 if require_positive_gain else self.min_improvement
+        threshold = max(0.002, self.min_improvement) if require_positive_gain else self.min_improvement
         rejection_reason: Optional[str] = None
         accepted = True
         if not stable:

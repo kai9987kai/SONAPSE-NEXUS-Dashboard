@@ -1,6 +1,6 @@
 {
-  "total_records": 61,
-  "capability_records": 56,
+  "total_records": 64,
+  "capability_records": 59,
   "shuffled": false,
   "records": [
     {
@@ -3353,7 +3353,137 @@
       }
     },
     {
-      "experiment_id": "c5_tether2_tether_fallback_damage_common_s701",
+      "experiment_id": "c4_rep_antipode_G5_neg_contrastive",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "failure_guided_finetune",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "failure_guided_antipode",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": "6199ad9ff06b3a7591839365b9546403fa05a634",
+        "parameters": {
+          "antipode_arm": "G5_neg_contrastive"
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "G1_pos_ordinary",
+        "independent_seeds": [],
+        "n_independent_seeds": 5,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "test_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.012500000000000011,
+        "lower_is_better": false,
+        "effect_better_direction": -0.012500000000000011,
+        "standard_error": 0.007443319152098743,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0,
+          -0.016699999999999993,
+          0.008299999999999974,
+          -0.033299999999999996,
+          -0.02080000000000004
+        ],
+        "performance_change": -0.012500000000000011,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.007443319152098743
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-ANTIPODE",
+        "project_group": "SUPERMIX-ANTIPODE",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\replication\\c4_rep_SUPERMIX-ANTIPODE.json",
+        "source_commit": "6199ad9ff06b3a7591839365b9546403fa05a634",
+        "artifact_hash": "0615beb1c04bc26bedc6a7c5b4d4d94b9aefe63f099219098e6f8781e3b30911",
+        "evidence_tier": "Tier E",
+        "replication_status": "replicated_5_seeds_parsed",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c4_rep_antipode_G6_neg_curriculum",
+      "context": {
+        "architecture_family": "supermix_moe",
+        "task_family": "continual_learning",
+        "failure_type": "catastrophic_forgetting",
+        "protocol": "failure_guided_finetune",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "failure_guided_antipode",
+        "canonical_action": "apply_soft_ewc_anchor",
+        "implementation_version": "6199ad9ff06b3a7591839365b9546403fa05a634",
+        "parameters": {
+          "antipode_arm": "G6_neg_curriculum"
+        },
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "G1_pos_ordinary",
+        "independent_seeds": [],
+        "n_independent_seeds": 5,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "test_acc",
+        "metric_unit": "accuracy",
+        "channel": "performance",
+        "effect_raw": -0.006659999999999999,
+        "lower_is_better": false,
+        "effect_better_direction": -0.006659999999999999,
+        "standard_error": 0.00784981528445096,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": [
+          0.0,
+          -0.020799999999999985,
+          0.020799999999999985,
+          -0.020799999999999985,
+          -0.012500000000000011
+        ],
+        "performance_change": -0.006659999999999999,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.00784981528445096
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/SUPERMIX-ANTIPODE",
+        "project_group": "SUPERMIX-ANTIPODE",
+        "campaign_id": "campaign_iv",
+        "source_file": "data\\reports\\campaign_iv\\replication\\c4_rep_SUPERMIX-ANTIPODE.json",
+        "source_commit": "6199ad9ff06b3a7591839365b9546403fa05a634",
+        "artifact_hash": "0615beb1c04bc26bedc6a7c5b4d4d94b9aefe63f099219098e6f8781e3b30911",
+        "evidence_tier": "Tier E",
+        "replication_status": "replicated_5_seeds_parsed",
+        "outcome_class": "genuine_negative",
+        "transcribed_from_report": false,
+        "notes": ""
+      }
+    },
+    {
+      "experiment_id": "c5_tether2_tether_fallback_damage_common_n1",
       "context": {
         "architecture_family": "modular_specialist",
         "task_family": "damage_recovery",
@@ -3404,18 +3534,18 @@
         "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
         "project_group": "Supermix-Tether",
         "campaign_id": "campaign_v",
-        "source_file": "data\\reports\\campaign_v\\pilot_tether2_seed701.json",
+        "source_file": "data\\workspaces\\c5_tether2\\seed_701.json",
         "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
         "artifact_hash": "793d068b04bbef93bd9a797f17eac3270987260aa6745c2910139e21340bdfdb",
         "evidence_tier": "Tier B",
         "replication_status": "pilot_1_seed_7_queued",
         "outcome_class": "genuine_positive",
         "transcribed_from_report": false,
-        "notes": "Single seed: no CI. SE assigned downstream from T1 per-seed SD proxy."
+        "notes": "Dynamic C-V aggregator; single-seed SE uses T1 SD proxy until >=2 seeds land."
       }
     },
     {
-      "experiment_id": "c5_tether2_tether_recompute_damage_common_s701",
+      "experiment_id": "c5_tether2_tether_recompute_damage_common_n1",
       "context": {
         "architecture_family": "modular_specialist",
         "task_family": "damage_recovery",
@@ -3466,14 +3596,73 @@
         "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
         "project_group": "Supermix-Tether",
         "campaign_id": "campaign_v",
-        "source_file": "data\\reports\\campaign_v\\pilot_tether2_seed701.json",
+        "source_file": "data\\workspaces\\c5_tether2\\seed_701.json",
         "source_commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
         "artifact_hash": "793d068b04bbef93bd9a797f17eac3270987260aa6745c2910139e21340bdfdb",
         "evidence_tier": "Tier C",
         "replication_status": "pilot_1_seed_7_queued",
         "outcome_class": "genuine_null",
         "transcribed_from_report": false,
-        "notes": "Single seed: no CI. SE assigned downstream from T1 per-seed SD proxy."
+        "notes": "Dynamic C-V aggregator; single-seed SE uses T1 SD proxy until >=2 seeds land."
+      }
+    },
+    {
+      "experiment_id": "c5_genesis_controlled_generational_growth_n1",
+      "context": {
+        "architecture_family": "modular_recurrent",
+        "task_family": "continual_learning",
+        "failure_type": "insufficient_capacity",
+        "protocol": "controlled_generations",
+        "dynamics_regime": null,
+        "parameter_count": null,
+        "memory_budget_bytes": null,
+        "compute_budget": null
+      },
+      "intervention": {
+        "mechanism": "function_preserving_neurogenesis",
+        "canonical_action": "add_function_preserving_neurons",
+        "implementation_version": "a43099ef21e91b75b812e3eb883cb4f3813ab7c7",
+        "parameters": {},
+        "compatibility_requirements": {}
+      },
+      "comparison": {
+        "baseline": "generation_1_founders",
+        "independent_seeds": [
+          91001
+        ],
+        "n_independent_seeds": 1,
+        "paired_design": true
+      },
+      "outcomes": {
+        "metric_name": "mean_food_eaten_delta",
+        "metric_unit": "ecological_foraging",
+        "channel": "performance",
+        "effect_raw": 0.20335104298764145,
+        "lower_is_better": false,
+        "effect_better_direction": 0.20335104298764145,
+        "standard_error": 0.11958547058516601,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null,
+        "per_seed_differences": null,
+        "performance_change": null,
+        "retention_change": null,
+        "recovery_change": null,
+        "adaptation_cost": null,
+        "uncertainty": 0.11958547058516601
+      },
+      "provenance": {
+        "source_repository": "https://github.com/kai9987kai/GenesisEngine",
+        "project_group": "GenesisEngine",
+        "campaign_id": "campaign_v",
+        "source_file": "data\\workspaces\\c5_genesis\\smoke2.json",
+        "source_commit": "a43099ef21e91b75b812e3eb883cb4f3813ab7c7",
+        "artifact_hash": "a1ffeb42baec55027ca4f123ae4af6f481aa3b03fa1f2ae1e2063111838b4f67",
+        "evidence_tier": "Tier B",
+        "replication_status": "c5_genesis_1_seeds",
+        "outcome_class": "genuine_positive",
+        "transcribed_from_report": false,
+        "notes": ""
       }
     },
     {

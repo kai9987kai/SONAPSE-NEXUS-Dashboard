@@ -98,6 +98,10 @@ def run_lifecycle_arm(
     max_memory_floats: int = 1280,
     max_adaptation_steps: int = 84,
     damage_mode: str = "common_mode_failure",
+    initial_replay_override: Optional[str] = None,
+    replay_upgrade_strategy: str = "reservoir",
+    inhibit_corrupted_core: bool = True,
+    preloaded_records: Optional[List[Any]] = None,
 ) -> Dict[str, Any]:
     """Executes one complete lifecycle experiment for a single benchmark arm and seed."""
     mode = ARM_TO_MODE.get(arm, arm)
@@ -114,11 +118,18 @@ def run_lifecycle_arm(
     ledger.check_safety()
 
     env = SequentialLifecycleEnvironment(seed=seed, protocol="decisive_lifecycle")
-    evidence_store = EvidenceStore.from_upstream(
-        upstream_root=upstream_root,
-        shuffled=(mode == "shuffled_evidence"),
-        shuffle_seed=seed + 909,
-    )
+    if preloaded_records is not None:
+        evidence_store = EvidenceStore(
+            records=preloaded_records,
+            shuffled=(mode == "shuffled_evidence"),
+            shuffle_seed=seed + 909,
+        )
+    else:
+        evidence_store = EvidenceStore.from_upstream(
+            upstream_root=upstream_root,
+            shuffled=(mode == "shuffled_evidence"),
+            shuffle_seed=seed + 909,
+        )
 
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -132,7 +143,11 @@ def run_lifecycle_arm(
         seed=seed,
     )
     optimizer = torch.optim.Adam(agent.parameters(), lr=0.03)
-    init_replay_strategy = "reservoir" if mode == "conventional_cl_baseline" else "none"
+    init_replay_strategy = (
+        initial_replay_override
+        if initial_replay_override is not None
+        else ("reservoir" if mode == "conventional_cl_baseline" else "none")
+    )
     memory = ConstrainedReplayMemory(
         max_floats=max_memory_floats,
         strategy=init_replay_strategy,
@@ -216,6 +231,8 @@ def run_lifecycle_arm(
                         ledger=ledger,
                         donor_bank=donor_bank,
                         rng=rng,
+                        replay_upgrade_strategy=replay_upgrade_strategy,
+                        inhibit_corrupted_core=inhibit_corrupted_core,
                     )
 
         sealed_now = _evaluate_sealed_tasks(agent, env, up_to_task=phase_idx)
@@ -296,6 +313,8 @@ def run_lifecycle_arm(
                     ledger=ledger,
                     donor_bank=donor_bank,
                     rng=rng,
+                    replay_upgrade_strategy=replay_upgrade_strategy,
+                    inhibit_corrupted_core=inhibit_corrupted_core,
                 )
 
             idx = rng.choice(len(task2.x_train), size=min(batch_size, len(task2.x_train)), replace=False)
@@ -398,12 +417,14 @@ def _run_governor_cycle(
     ledger: ResourceLedger,
     donor_bank: PretrainedDonorBank,
     rng: np.random.Generator,
+    replay_upgrade_strategy: str = "reservoir",
+    inhibit_corrupted_core: bool = True,
 ) -> Tuple[AdaptiveConnectome, torch.optim.Optimizer]:
     compat = governor.compatible_interventions(
         state=state_desc,
         model=agent,
         ledger=ledger,
-        replay_already_active=(memory.strategy == "compressed"),
+        replay_already_active=(memory.strategy != "none"),
     )
     proposal = governor.select(
         state=state_desc,
@@ -435,7 +456,7 @@ def _run_governor_cycle(
         budget_steps = min(proposal.adaptation_steps_budget, ledger.remaining_adaptation_steps())
 
         if act == "activate_memory_replay":
-            cand_mem.activate(strategy="compressed", max_floats=ledger.limits.max_memory_floats)
+            cand_mem.activate(strategy=replay_upgrade_strategy, max_floats=ledger.limits.max_memory_floats)
         elif act == "freeze_important_subgraph":
             cand_model.freeze_top_important_synapses(fraction=0.08, step=step)
         elif act == "apply_soft_ewc_anchor":
@@ -449,6 +470,7 @@ def _run_governor_cycle(
                 step=step,
                 adapt_steps=max(6, budget_steps),
                 donor_bank=donor_bank,
+                inhibit_corrupted_core=inhibit_corrupted_core,
             )
             return cand_model, new_lr, gs
         elif act == "uncalibrated_direct_graft":
@@ -521,7 +543,10 @@ def run_seven_arm_benchmark(
     upstream_root: Path = Path("C:/Users/kai99/Desktop/kjk"),
     steps_per_phase: int = 45,
 ) -> Dict[str, Any]:
-    """Runs Arms A-G paired across seeds and computes predeclared Holm-corrected statistics."""
+    """Runs Arms A-G (or A-H) paired across seeds and computes predeclared Holm-corrected statistics."""
+    from sonapse_nexus.adapters.upstream_nexus import UpstreamNexusAdapter
+
+    cached_records = UpstreamNexusAdapter(upstream_root=upstream_root).load_decision_records()
     per_arm_runs: Dict[str, List[Dict[str, Any]]] = {a: [] for a in arms}
     for s in seeds:
         for a in arms:
@@ -530,6 +555,7 @@ def run_seven_arm_benchmark(
                 seed=int(s),
                 upstream_root=upstream_root,
                 steps_per_phase=steps_per_phase,
+                preloaded_records=cached_records,
             )
             per_arm_runs[a].append(res)
 
@@ -639,9 +665,118 @@ def run_continual_memory_study(seeds: List[int]) -> Dict[str, Any]:
     return {"budget_floats": 512, "seeds": seeds, "summary": summary, "contrasts": contrasts}
 
 
+def run_hybrid_24seed_ablation(
+    seeds: Optional[List[int]] = None,
+    upstream_root: Path = Path("C:/Users/kai99/Desktop/kjk"),
+    steps_per_phase: int = 45,
+) -> Dict[str, Any]:
+    """Preregistered 24-seed paired hybrid study uniting step-0 reservoir replay + damaged-head inhibition."""
+    from sonapse_nexus.adapters.upstream_nexus import UpstreamNexusAdapter
+
+    panel = seeds if seeds is not None else list(range(1001, 1025))
+    cached_records = UpstreamNexusAdapter(upstream_root=upstream_root).load_decision_records()
+
+    arm_specs: List[Tuple[str, str, Optional[str], str, bool]] = [
+        # (arm_label, governor_mode, initial_replay_override, replay_upgrade_strategy, inhibit_corrupted_core)
+        ("A", "static", "none", "reservoir", True),
+        ("H", "conventional_cl_baseline", "reservoir", "reservoir", True),
+        ("D_v1", "evidence_guided", "none", "compressed", False),
+        ("B_hyb", "random_compatible", "reservoir", "reservoir", True),
+        ("C_hyb", "manual_rules", "reservoir", "reservoir", True),
+        ("F_hyb", "shuffled_evidence", "reservoir", "reservoir", True),
+        ("G_hyb", "online_only", "reservoir", "reservoir", True),
+        ("I", "evidence_guided", "reservoir", "reservoir", True),
+        ("J", "evidence_plus_simulation", "reservoir", "reservoir", True),
+    ]
+    arm_labels = [spec[0] for spec in arm_specs]
+    per_arm_runs: Dict[str, List[Dict[str, Any]]] = {lbl: [] for lbl in arm_labels}
+
+    for s in panel:
+        for lbl, mode_name, init_rep, up_rep, inh_core in arm_specs:
+            res = run_lifecycle_arm(
+                arm=mode_name,
+                seed=int(s),
+                upstream_root=upstream_root,
+                steps_per_phase=steps_per_phase,
+                initial_replay_override=init_rep,
+                replay_upgrade_strategy=up_rep,
+                inhibit_corrupted_core=inh_core,
+                preloaded_records=cached_records,
+            )
+            res["arm"] = lbl
+            per_arm_runs[lbl].append(res)
+
+    summaries: Dict[str, Any] = {}
+    for lbl, mode_name, init_rep, up_rep, inh_core in arm_specs:
+        runs = per_arm_runs[lbl]
+        keys = list(runs[0]["metrics"].keys())
+        summaries[lbl] = {
+            "mode": mode_name,
+            "initial_replay": init_rep,
+            "inhibit_corrupted_core": inh_core,
+            "n_seeds": len(runs),
+            "means": {k: round(float(np.mean([r["metrics"][k] for r in runs])), 5) for k in keys},
+            "sds": {
+                k: round(float(np.std([r["metrics"][k] for r in runs], ddof=1)) if len(runs) > 1 else 0.0, 5)
+                for k in keys
+            },
+        }
+
+    i_acc = [r["metrics"]["final_composite_accuracy"] for r in per_arm_runs["I"]]
+    contrasts: Dict[str, Any] = {}
+    primary_pvals: Dict[str, float] = {}
+    for other in [lbl for lbl in arm_labels if lbl != "I"]:
+        o_acc = [r["metrics"]["final_composite_accuracy"] for r in per_arm_runs[other]]
+        cname = f"I_minus_{other}_composite_acc"
+        comp = paired_statistical_comparison(i_acc, o_acc)
+        contrasts[cname] = comp
+        if other in ("H", "F_hyb", "D_v1", "C_hyb", "B_hyb", "G_hyb", "A"):
+            primary_pvals[cname] = comp["permutation_p"]
+
+    # Targeted mechanism-decomposition contrasts (retention gap vs Arm H & Arm D_v1; Task-2 recovery; simulation waste)
+    i_ret = [r["metrics"]["old_task_retention_ratio"] for r in per_arm_runs["I"]]
+    h_ret = [r["metrics"]["old_task_retention_ratio"] for r in per_arm_runs["H"]]
+    dv1_ret = [r["metrics"]["old_task_retention_ratio"] for r in per_arm_runs["D_v1"]]
+    contrasts["I_minus_H_retention_ratio"] = paired_statistical_comparison(i_ret, h_ret)
+    contrasts["I_minus_D_v1_retention_ratio"] = paired_statistical_comparison(i_ret, dv1_ret)
+
+    i_t2 = [r["metrics"]["final_task2_accuracy"] for r in per_arm_runs["I"]]
+    h_t2 = [r["metrics"]["final_task2_accuracy"] for r in per_arm_runs["H"]]
+    dv1_t2 = [r["metrics"]["final_task2_accuracy"] for r in per_arm_runs["D_v1"]]
+    contrasts["I_minus_H_task2_post_damage_acc"] = paired_statistical_comparison(i_t2, h_t2)
+    contrasts["I_minus_D_v1_task2_post_damage_acc"] = paired_statistical_comparison(i_t2, dv1_t2)
+
+    j_waste = [float(r["metrics"]["wasted_adaptation_steps"]) for r in per_arm_runs["J"]]
+    i_waste = [float(r["metrics"]["wasted_adaptation_steps"]) for r in per_arm_runs["I"]]
+    contrasts["J_minus_I_wasted_steps"] = paired_statistical_comparison(j_waste, i_waste)
+
+    holm_primary = holm_bonferroni(primary_pvals)
+    return {
+        "protocol": "hybrid_24seed_reservoir_and_head_inhibition_ablation",
+        "n_evidence_records_ingested": len(cached_records),
+        "seeds": panel,
+        "arms": arm_labels,
+        "arm_summaries": summaries,
+        "paired_contrasts": contrasts,
+        "holm_primary_family": holm_primary,
+        "sample_run_I_first_seed": per_arm_runs["I"][0],
+        "per_seed_final_composite_accuracy": {
+            lbl: [r["metrics"]["final_composite_accuracy"] for r in per_arm_runs[lbl]]
+            for lbl in arm_labels
+        },
+    }
+
+
 def run_common_mode_grafting_study(seeds: List[int]) -> Dict[str, Any]:
-    """Tests recovery under common_mode_failure and correlated_module_failure across grafting policies."""
-    policies = ["no_recovery", "confidence_recompute", "uncalibrated_graft", "retrain_from_scratch_equal_steps", "verified_tether_fallback_graft"]
+    """Tests recovery under common_mode_failure across additive (0.5) vs core-inhibited Tether grafting & retraining."""
+    policies = [
+        "no_recovery",
+        "confidence_recompute",
+        "uncalibrated_graft",
+        "retrain_from_scratch_equal_steps",
+        "verified_tether_additive_0.5_graft",
+        "verified_tether_fallback_graft",
+    ]
     results: Dict[str, List[Dict[str, float]]] = {p: [] for p in policies}
 
     for s in seeds:
@@ -669,7 +804,6 @@ def run_common_mode_grafting_study(seeds: List[int]) -> Dict[str, Any]:
             if pol == "no_recovery":
                 pass
             elif pol == "confidence_recompute":
-                # Confidence gate fails because fabricated logits have high softmax confidence (~0.98)
                 with torch.no_grad():
                     conf = F.softmax(cand(t0.x_val[:32]), dim=-1).max(dim=-1).values.mean().item()
                     if conf < 0.50:
@@ -685,9 +819,25 @@ def run_common_mode_grafting_study(seeds: List[int]) -> Dict[str, Any]:
                     F.cross_entropy(cand(t0.x_train[idx]), t0.y_train[idx]).backward()
                     ropt.step()
                     ledger.record_adaptation_step(1)
+            elif pol == "verified_tether_additive_0.5_graft":
+                cand, _ = apply_verified_tether_graft(
+                    cand,
+                    t0.x_train,
+                    t0.y_train,
+                    ledger=ledger,
+                    adapt_steps=16,
+                    donor_bank=donor,
+                    inhibit_corrupted_core=False,
+                )
             elif pol == "verified_tether_fallback_graft":
                 cand, _ = apply_verified_tether_graft(
-                    cand, t0.x_train, t0.y_train, ledger=ledger, adapt_steps=16, donor_bank=donor
+                    cand,
+                    t0.x_train,
+                    t0.y_train,
+                    ledger=ledger,
+                    adapt_steps=16,
+                    donor_bank=donor,
+                    inhibit_corrupted_core=True,
                 )
             rec_acc = _evaluate_sealed_tasks(cand, env, 0)[0]
             results[pol].append(
@@ -705,6 +855,10 @@ def run_common_mode_grafting_study(seeds: List[int]) -> Dict[str, Any]:
         for pol, rows in results.items()
     }
     contrasts = {
+        "inhibited_minus_additive_tether_graft": paired_statistical_comparison(
+            [r["recovered_acc"] for r in results["verified_tether_fallback_graft"]],
+            [r["recovered_acc"] for r in results["verified_tether_additive_0.5_graft"]],
+        ),
         "tether_fallback_minus_retrain_equal_steps": paired_statistical_comparison(
             [r["recovered_acc"] for r in results["verified_tether_fallback_graft"]],
             [r["recovered_acc"] for r in results["retrain_from_scratch_equal_steps"]],

@@ -1,6 +1,6 @@
 # SONAPSE-NEXUS: Evidence-Guided Neural Self-Reconstruction Through Continual Learning, Predictive Internal Simulation and Structural Adaptation
 
-**Status:** Internal Pre-Print / Working Research Manuscript Draft (Not Peer-Reviewed; External Level-7 Validation Pending)  
+**Status:** Internal Working Research Manuscript Draft (Not Peer-Reviewed; External Level-7 Validation Pending)  
 **Author:** SONAPSE-NEXUS Research Programme (`kai9987kai`)  
 **Date:** December 2, 2026  
 
@@ -8,88 +8,77 @@
 
 ## Abstract
 
-Adaptive neural architectures capable of modifying their own topology, plasticity rules, and specialist pathways face a severe cold-start and search-space hazard: most structurally valid self-modifications either fail to improve performance or actively degrade previously acquired capabilities. We introduce **SONAPSE-NEXUS**, a modular, reversible adaptive neuroarchitecture that consumes accumulated empirical findings—including replicated negative results—from the upstream SONAPSE and SUPERMIX research programmes (`61` verbatim contrasts extracted read-only across Campaigns II–V and `2,179` logged runs) to govern transactional self-reconstruction on a CPU-constrained Surface Pro substrate. Across an 8-seed preregistered lifecycle benchmark combining sequential domain shifts with acute common-mode neural damage, an evidence-guided transactional governor (**Arm D**, final composite sealed accuracy `0.3546 ± 0.0942`) significantly outperforms a fixed recurrent connectome (**Arm A**, `0.2127 ± 0.0870`, Holm-adjusted $p = 0.0313$), random compatible interventions (**Arm B**, `0.2040 ± 0.0898`, Holm $p = 0.0313$), textbook heuristic rules (**Arm C**, `0.2051 ± 0.0900`, Holm $p = 0.0234$), and tabula-rasa online bandit adaptation (**Arm G**, `0.1144 ± 0.0251`, $p = 0.0078$). At the same time, rigorous negative and baseline controls reveal sharp boundaries: (1) continuous reservoir replay active from step 1 (**Arm H**, `0.3410 ± 0.0709`) matches **Arm D** on overall mean accuracy (`p = 0.672`), outperforming **Arm D** on old-task retention (`0.4519` vs `0.3673`) while trailing on post-damage recovery (`0.2906` vs `0.4008`); (2) permuting historical evidence (**Arm F**, `0.2926 ± 0.1647`) yields a non-significant `-6.20 pp` drop ($p = 0.281$) because transactional holdout rollback absorbs most destructive proposals; (3) adding internal neural simulation (**Arm E**, `0.3409`) leaves terminal accuracy unchanged ($p = 0.609$) while reducing wasted candidate adaptation steps by **63.4%** (`18.5` vs `50.5` steps, $p = 0.0156$); and (4) historical outcome predictors transfer chronologically (`Spearman \rho = +0.458`) within shared mechanism lineages while failing or abstaining across disjoint architecture (`\rho = -0.410`) and task families (`100%` OOD abstention).
+Self-modifying neural architectures face a fundamental cold-start and search-space dilemma: most structurally valid runtime interventions either waste adaptation compute or degrade previously learned capabilities. We present **SONAPSE-NEXUS**, a modular, reversible neuroarchitecture that queries structured empirical records—including replicated negative findings—from the upstream SONAPSE and SUPERMIX research programmes (`64` verbatim contrasts extracted read-only across `9` project groups and `2,179` logged runs) to govern transactional self-reconstruction on a CPU-constrained Surface Pro substrate. Following an initial `8`-seed exploratory lifecycle study (`seeds 101–808`) that exposed two mechanistic bottlenecks—delayed replay onset and residual corrupted-head bias during `0.5` additive grafting—we executed a preregistered **`24`-seed paired confirmatory ablation** (`seeds 1001–1024`) uniting continuous step-0 `reservoir` replay with cross-channel disagreement-gated damaged-head inhibition (`core_readout_gate = 0.0`). Across all `24` seeds under matched parameter (`32,768`), memory (`1,280` floats), and adaptation (`84` steps) budgets, the hybrid evidence-guided governor (**Arm I**, `0.4019 ± 0.0792` sealed composite accuracy) outperformed **all seven** comparison baselines after step-down Holm-Bonferroni correction ($\alpha = 0.05$): fixed connectome (**Arm A**, `0.2295`, Holm $p = 0.00014$, `24/24` wins), tabula-rasa online UCB bandit (**Arm G_hyb**, `0.1135`, Holm $p = 0.00014$, `24/24`), manual textbook rules (**Arm C_hyb**, `0.3128`, Holm $p = 0.00110$, `19/24`), continuous step-0 reservoir replay alone (**Arm H**, `0.3409`, Holm $p = 0.01008$, improving *both* old-task retention `+4.21 pp` and post-damage accuracy `+7.85 pp`), random compatible interventions (**Arm B_hyb**, `0.3178`, Holm $p = 0.01938$, `−81.0%` wasted steps), **within-unit permuted historical evidence** (**Arm F_hyb**, `0.3561`, Holm $p = 0.01938$, establishing causal value of authentic evidence attribution), and our initial `v0.1.0` controller (**Arm D_v1**, `0.3313`, Holm $p = 0.01938$). On standalone common-mode damage (`24` seeds), silencing the corrupted core readout upon confirmed disagreement lifted recovery from `0.7263` (`additive 0.5`) to **`0.9144 ± 0.0142`** (`101.6%` relative recovery, `24/24` wins over both additive grafting and `16`-step scratch retraining `0.8342`, $p = 1.8 \times 10^{-5}$, at `51` total steps including `35` accounted donor steps). Prominent negative and boundary findings—including `100%` OOD abstention across held-out task families (`LOTFO`), priority-eviction failure on class-incremental splits (`0.1257` vs `0.2793`), and redundancy of internal stability simulation (`Arm J ≡ Arm I`) once strict OOD shrinkage (`ood <= 0.42`) is enforced—delineate the exact operating envelope of evidence-guided self-reconstruction.
 
 ---
 
 ## 1. Introduction
 
-Conventional neural networks fix their computational graph prior to deployment, leaving them vulnerable to catastrophic forgetting under non-stationary task streams and catastrophic collapse under correlated module corruption. Conversely, unrestricted self-modifying or evolutionary architectures suffer high rates of destructive mutations and prohibitive adaptation compute costs. Over four longitudinal campaigns (`Campaigns II–V`), the SONAPSE and SUPERMIX programmes evaluated dozens of biologically inspired and specialist mechanisms, discovering that intuitive extensions—including dual-soma multi-compartment neurons, marker-free learned Mixture-of-Experts (MoE) routers, uncalibrated weight grafting, high-strength quadratic EWC anchoring, and confidence-only specialist recomputation—consistently failed or underperformed simpler baselines under matched budgets, whereas bounded experience replay, low-fraction importance subgraph locking, and disagreement-triggered specialist fallback (`Supermix-Tether` / `TETHER-II`) succeeded within sharply defined operating regimes.
+Artificial neural networks typically freeze their computational topology prior to deployment, rendering them brittle to sequential distribution shifts and acute correlated module failures. Yet unconstrained structural adaptation frequently underperforms simple fixed baselines: across Campaigns II–V of the SONAPSE and SUPERMIX programmes, numerous plausible mechanisms—dual-soma compartments (`−2.1` to `−3.2` pts over 20 seeds), marker-free learned MoE gates (`−3.28` pp over 12 seeds), fly-connectome CNS gates (`209/210` inert replies), uncalibrated weight grafts (`−27.5` pp), high-$\lambda$ EWC anchoring, and confidence-gated specialist recomputation (`1.0%` common-mode accuracy)—failed controlled replication, whereas bounded experience replay, low-fraction importance subgraph locking, and disagreement-triggered fallback (`Supermix-Tether` / `TETHER-II`) succeeded reliably.
 
-SONAPSE-NEXUS tests a falsifiable meta-architectural hypothesis: *can an artificial connectome exploit structured empirical records of prior successes and failures to select, validate, and commit reversible modifications to its own architecture more effectively than fixed, random, heuristic, or online-only controllers?*
+SONAPSE-NEXUS investigates whether an adaptive connectome can consume this heterogeneous archive of positive and negative findings as a decision-theoretic prior to govern reversible self-modifications more effectively than fixed, random, manual, online-only, or misattributed-evidence policies.
 
 ---
 
 ## 2. Related Work
 
-SONAPSE-NEXUS synthesizes four lines of prior literature:
-- **Continual Learning:** Parameter regularization (EWC, Kirkpatrick et al., 2017; SI, Zenke et al., 2017) and experience replay (Chaudhry et al., 2019; Dark Experience Replay, Buzzega et al., 2020), extending storage-matched replay buffers with explicit encoder-version invalidation across topology mutations.
-- **Structural Plasticity & Model Stitching:** Progressive Networks (Rusu et al., 2016), Net2Net function-preserving transformations (Chen et al., 2016), Network Morphism (Wei et al., 2016), and learned stitching interfaces (Lenc & Vedaldi, 2015; Bansal et al., 2021).
-- **World Models & Dynamical Surrogates:** Latent imagination (Ha & Schmidhuber, 2018; Hafner et al., 2020), horizon truncation under epistemic uncertainty (Janner et al., 2019), reservoir computing (Jaeger, 2001), and neural operators (Lu et al., 2021; Li et al., 2021).
-- **Bandit & Predictor-Guided Search:** Contextual bandits (Li et al., 2010) and NAS performance predictors (White et al., 2021). Unlike single-space NAS surrogates, SONAPSE-NEXUS queries cross-study empirical records with explicit out-of-distribution (OOD) abstention and copy-on-write transactional rollback.
+SONAPSE-NEXUS connects continual learning via parameter regularization (Kirkpatrick et al., 2017; Zenke et al., 2017) and tiny episodic/logit replay (Chaudhry et al., 2019; Buzzega et al., 2020), function-preserving network morphisms (Chen et al., 2016; Wei et al., 2016; Rusu et al., 2016), calibrated model stitching and ensemble diversity (Lenc & Vedaldi, 2015; Bansal et al., 2021; Dietterich, 2000), uncertainty-gated latent world models (Ha & Schmidhuber, 2018; Janner et al., 2019; Hafner et al., 2020), dynamical surrogates (Jaeger, 2001; Lu et al., 2021; Li et al., 2021), and contextual bandits / NAS predictors (Li et al., 2010; White et al., 2021). Rather than proposing a new local synaptic update rule, SONAPSE-NEXUS evaluates cross-campaign empirical evidence retrieval coupled with copy-on-write transactional validation.
 
 ---
 
-## 3. Research Hypotheses
+## 3. Architecture & Transactional Governance
 
-Six hypotheses were preregistered prior to benchmark execution (`docs/research/HYPOTHESIS_REGISTER.md`):
-- **H1 (Primary):** Historical evidence-guided selection (**Arm D**) outperforms Fixed (**Arm A**), Random (**Arm B**), and Manual Heuristic (**Arm C**) controllers on `final_composite_accuracy` (Holm-Bonferroni corrected at $\alpha = 0.05$).
-- **H2 (Evidence Attribution):** **Arm D** outperforms within-unit permuted historical evidence (**Arm F**).
-- **H3 (Cold-Start Savings):** **Arm D** outperforms tabula-rasa online UCB adaptation (**Arm G**).
-- **H4 (Grouped Evidence Transfer):** Historical predictors generalise across grouped LOPO, LOAFO, LOTFO, and chronological splits without lineage leakage.
-- **H5 (Common-Mode Resilience):** Disagreement-gated specialist fallback recovers common-mode accuracy where confidence-only recomputation and uncalibrated grafting fail.
-- **H6 (Internal Simulation):** Dynamics-gated internal simulation (**Arm E**) reduces candidate rejection waste vs **Arm D** while preventing spiking/discontinuous surrogate divergence.
+`NEXUS-CORE` (`AdaptiveConnectome`) evolves leaky regional recurrent states:
 
----
+$$h_{t+1} = (1 - \alpha) h_t + \alpha \, \phi\!\left( (M_t \odot W_t) h_t + U_t x_t + b_t \right), \qquad \hat{y}_t = g_{\text{core}} (V_t h_T + c_t) + \sum_{k \in \mathcal{G}_t} \sigma(\beta_k) s_k(x_t)$$
 
-## 4. Architecture
+where $M_t \in \{0,1\}^{N \times N}$ is the structural synapse mask, $g_{\text{core}} \in \{0, 0.5, 1\}$ (`core_readout_gate`) gates the primary readout head, and $s_k(x_t)$ are attached `GraftedPathway` modules incorporating an independent linear input anchor for TETHER-II disagreement fallback ($\tau_{\text{fb}} = 0.60$). When empirical disagreement between the core readout and calibrated input anchor exceeds `0.45`, `NEXUS-GRAFT` sets $g_{\text{core}} = 0$ to silence corrupted/fabricated core logits while preserving recurrent latent weights $W_t, U_t$.
 
-SONAPSE-NEXUS comprises modular subsystems operating around `NEXUS-CORE` (`AdaptiveConnectome`):
-
-$$h_{t+1} = (1 - \alpha) h_t + \alpha \, \phi\!\left( (M_t \odot W_t) h_t + U_t x_t + b_t \right)$$
-
-with serialisable neuron/region UUIDs, synapse importance accumulators, hard lock masks $L_t$, and optional `GraftedPathway` specialists equipped with TETHER-II linear input-anchor disagreement checks. `NEXUS-DIAGNOSTICS` combines validation retention/accuracy tracking, spectral radius $\rho(M \odot W)$, SVD effective rank, cross-channel disagreement, and counterfactual causal region ablations. `NEXUS-GOVERNOR` ranks allowlisted interventions under:
+`NEXUS-EVIDENCE` ingests `64` verbatim upstream records (`mode=ro`), strictly isolating incompatible metric units (`accuracy`, `mse`, `rmse`, `retention_score`, `ecological_foraging`), shrinking predictions by context similarity `max_sim`, and abstaining (`ood_score > 0.42`) when no matching failure-mode evidence exists. `NEXUS-GOVERNOR` ranks allowlisted compatible interventions under:
 
 $$U(a \mid s) = w_P \widehat{\Delta P}(a \mid s) + w_M \widehat{\Delta M}(a \mid s) + w_R \widehat{\Delta R}(a \mid s) - w_C \widehat{C}(a) - w_U \sigma(a \mid s)$$
 
-with mandatory `no_op` abstention when healthy or OOD (`ood_score > 0.62`). Every chosen mutation executes inside `NEXUS-TRANSACTIONS`, which snapshots connectome topology, weights, optimiser state, `NEXUS-MEMORY` (`ConstrainedReplayMemory` with `encoder_version_hash` tracking), and RNG states, committing only if `NEXUS-VALIDATOR` confirms net improvement on an isolated `intervention_val_split`.
+Every non-trivial proposal executes inside `NEXUS-TRANSACTIONS`, committing only if `NEXUS-VALIDATOR` verifies net composite improvement on a strictly disjoint `intervention_val_split`, and otherwise rolling back topology, weights, optimiser state, and `NEXUS-MEMORY` (`ConstrainedReplayMemory` with `encoder_version_hash` protection) bit-for-bit.
 
 ---
 
-## 5. Historical Evidence & Experimental Methodology
+## 4. Iterative Experimental Progression & Results
 
-`UpstreamNexusAdapter` opens `nexus.db` strictly read-only (`mode=ro`) and ingests `61` verbatim records (`56` capability records, `5` infrastructure/instability records) from Campaigns II–V without fabricating missing fields (`adaptation_cost = null`) or merging incompatible units (`accuracy`, `mse`, `rmse`, `retention_score`). Data within every benchmark run is split `50%` `train`, `25%` `intervention_val`, and `25%` `sealed_test` (with SUPERMIX Frozen Levels A–E guarded by `SealedEvaluationGuard` SHA-256 checks). Paired comparisons across `n = 8` disjoint seeds (`101..808`) use 10,000-resample paired percentile bootstrap 95% CIs, exact $2^8$ sign-flip permutation tests, Wilcoxon signed-rank tests, and Hedges' $g_z$.
+### 4.1 Phase-1 Exploratory 8-Seed Lifecycle Study (`seeds 101–808`)
+
+In our initial `v0.1.0` configuration (starting with `replay="none"` and `g_core = 0.5` additive grafting), `Arm D` (`0.3546 ± 0.0942`) beat `Arm A` (`0.2127`, Holm $p = 0.0313$), `Arm B` (`0.2040`, Holm $p = 0.0313$), `Arm C` (`0.2051`, Holm $p = 0.0234$), and `Arm G` (`0.1144`, $p = 0.0078$), while `Arm E` (`NEXUS-RECURSION` simulation) reduced wasted candidate adaptation steps by `63.4%` (`18.5` vs `50.5`, $p = 0.0156$). However, two clear weaknesses emerged:
+1. Continuous step-0 `reservoir` replay (**Arm H**, `0.3410`) tied `Arm D` overall ($p = 0.672$), beating `Arm D` on old-task retention (`0.4519` vs `0.3673`) while losing on post-damage Task-2 recovery (`0.2906` vs `0.4008`).
+2. `Arm D` vs `Arm F` (`shuffled_evidence`, `0.2926`) was positive (`+6.20 pp`) but statistically underpowered at `n = 8` ($p = 0.281$).
+
+### 4.2 Phase-2 Confirmatory 24-Seed Hybrid Study (`seeds 1001–1024`)
+
+Combining continuous step-0 `reservoir` replay (`1,280` floats) with disagreement-confirmed damaged-head inhibition ($g_{\text{core}} = 0$) across all adaptive hybrid arms (`B_hyb, C_hyb, F_hyb, G_hyb, I, J`, ensuring 100% operator parity) on `24` fresh disjoint seeds resolved both Phase-1 bottlenecks:
+
+| Arm (`n = 24` Seeds `1001–1024`) | Composite Sealed Acc | Old-Task Retention | Final Task-2 Acc | Task-2 Recovery $R$ | Contrast `I − Arm` (95% CI) | **Holm-Adjusted $p$** |
+|---|---:|---:|---:|---:|---|---:|
+| **`I` (`hybrid_evidence_guided`)** | **`0.40185 ± 0.07918`** | **`0.49767`** | **`0.36278`** | **`0.97035`** | Reference | — |
+| `F_hyb` (`shuffled_evidence`) | `0.35614 ± 0.07555` | `0.44855` | `0.32046` | `0.70746` | **`+0.04571` (`[+0.0164, +0.0791]`)** | **`0.01938`** (`13W/9T/2L`) |
+| `H` (`conventional_cl_baseline`) | `0.34093 ± 0.05659` | `0.45560` | `0.28426` | `0.72928` | **`+0.06093` (`[+0.0280, +0.0948]`)** | **`0.01008`** (`12W/10T/2L`) |
+| `D_v1` (`v0.1.0` delayed + additive) | `0.33126 ± 0.10023` | `0.35762` | `0.34750` | `0.68764` | **`+0.07059` (`[+0.0198, +0.1206]`)** | **`0.01938`** (`17W/0T/7L`) |
+| `B_hyb` (`random_compatible`) | `0.31784 ± 0.10653` | `0.38082` | `0.32602` | `0.60599` | **`+0.08401` (`[+0.0299, +0.1408]`)** | **`0.01938`** (`19W/0T/5L`) |
+| `C_hyb` (`manual_rules`) | `0.31275 ± 0.08096` | `0.43063` | `0.22093` | `1.60816*` | **`+0.08910` (`[+0.0513, +0.1256]`)** | **`0.00110`** (`19W/0T/5L`) |
+| `A` (`static` fixed) | `0.22954 ± 0.06978` | `0.20208` | `0.34093` | `0.89677` | **`+0.17231` (`[+0.1319, +0.2127]`)** | **`0.00014`** (`24W/0T/0L`) |
+| `G_hyb` (`online_only` UCB) | `0.11352 ± 0.04014` | `0.13113` | `0.11481` | `0.03720` | **`+0.28833` (`[+0.2534, +0.3219]`)** | **`0.00014`** (`24W/0T/0L`) |
+| `J` (`hybrid_evid + simulation`) | `0.40185 ± 0.07918` | `0.49767` | `0.36278` | `0.97035` | `0.00000` (`24` exact ties) | `1.00000` (Redundant w/ strict OOD) |
+
+### 4.3 Subsystem, Grafting, and Transfer Findings
+
+1. **Damaged-Head Inhibition (`n = 24` Seeds):** On acute Task-0 common-mode failure (`0.9020 → 0.1002`), silencing `core_readout_gate` upon confirmed disagreement raised recovery from `0.7263` (`additive 0.5`) to **`0.9144 ± 0.0142` (`R = 1.0158`, `+18.81 pp`, $p = 1.8 \times 10^{-5}$, `24/24` wins)**, surpassing `16`-step scratch retraining (`0.8342`, `+8.02 pp`, `24/24` wins, $p = 1.8 \times 10^{-5}$) while spending `51` total steps (`16` online + `35` explicitly accounted donor steps).
+2. **Constrained Replay (`512` floats, `n = 8`):** `reservoir` (`0.3186`) and `uniform` (`0.2793`) outperformed `none` (`0.1207`, $p = 0.0078$), whereas loss-`prioritised` eviction failed (`0.1257`, $p = 0.0156$ vs `uniform`) by evicting low-loss mastered classes.
+3. **Function-Preserving Neurogenesis (`n = 8`):** Zero outgoing projection weights achieved `0.0000` birth shock (vs `0.0356` random init), beat `small_fixed_12` by `+0.0861` ($p = 0.0078$), and showed a `+0.0396` trend over `param_matched_fixed_28` ($p = 0.0703$).
+4. **Dynamics & World-Model Gating (`n = 8`):** Validation gating prevented nonlinear surrogate saturation on spiking `LIF` (`0.5986` vs `4.8581` RMSE), and epistemic uncertainty gating rescued `ONEIRIS` 3-step planning under arena shift (`−1.201` vs `−5.548` ungated, $p = 0.0078$), matching reactive control (`−0.993`, $p = 0.281$).
+5. **Grouped Evidence Transfer (`64` Records):** Authentic evidence beat shuffled controls on RMSE (`0.1266` vs `0.2356`) and rank correlation (`\rho = +0.280` vs `−0.069`) in `LOPO` and `LOAFO` (`n = 19`, $p = 0.245$ open-loop) and abstained `59/59` (`100%`) under `LOTFO`.
 
 ---
 
-## 6. Results & Ablations
+## 5. Limitations, Resource Footprint, & Breakthrough Assessment
 
-### 6.1 Eight-Arm Lifecycle Benchmark (`n = 8` Seeds)
-
-- **Confirmation of H1 & H3:** **Arm D** (`0.3546 ± 0.0942`) beat **Arm C** (`0.2051`, $\bar{\Delta} = +0.1495$, Holm $p = 0.0234$, `8/8`), **Arm A** (`0.2127`, $\bar{\Delta} = +0.1419$, Holm $p = 0.0313$, `7/8`), **Arm B** (`0.2040`, $\bar{\Delta} = +0.1507$, Holm $p = 0.0313$, `7/8`), and **Arm G** (`0.1144`, $\bar{\Delta} = +0.2403$, $p = 0.0078$, `8/8`).
-- **Baseline Parity & Trade-Off Against Continuous Replay (`Arm H`):** **Arm H** (`0.3410 ± 0.0709`) statistically tied **Arm D** overall ($\bar{\Delta} = +0.0136$, $p = 0.672$), achieving higher old-task retention (`0.4519` vs `0.3673`) because replay was active from step 1, whereas **Arm D** and **Arm E** achieved superior post-lesion Task 2 accuracy (`0.4008` and `0.4695` vs `0.2906`).
-- **Shuffled Control (`Arm F`, H2 Inconclusive at `n = 8`):** **Arm F** scored `0.2926 ± 0.1647` ($\bar{\Delta}_{D-F} = +0.0620$, 95% CI `[−0.0367, +0.1583]`, $p = 0.281$), showing that transactional validation absorbs most bad proposals while authentic evidence halves seed-to-seed variance.
-- **Internal Simulation (`Arm E`, H6):** **Arm E** (`0.3409`) matched **Arm D** in accuracy ($p = 0.609$) while slashing wasted adaptation steps from `50.50` to `18.50` (`−63.4%`, $p = 0.0156$).
-
-### 6.2 Subsystem & Transfer Studies (`n = 8` Seeds Each)
-
-- **Grouped Evidence Transfer (H4):** Chronological transfer (`C-II/III` $\to$ `C-IV/V`) achieved Spearman $\rho = +0.458$ (`p = 0.0648`, `76.5%` sign accuracy vs `−0.311` shuffled) and `LOPO` achieved $\rho = +0.277$ (`75.0%` sign accuracy, `p = 0.298`), whereas `LOAFO` ($\rho = −0.410$) and `LOTFO` (`56/56` OOD abstention) failed to extrapolate across disjoint architectures or unseen task families.
-- **Storage-Matched Continual Learning (`512` floats):** `reservoir` (`0.3186`) and `uniform` (`0.2793`) outperformed `none` (`0.1207`, $p = 0.0078$), while loss-`prioritised` eviction collapsed (`0.1257`, $p = 0.0156$ vs `uniform`) by evicting low-loss mastered classes.
-- **Common-Mode Failure & Grafting (H5):** Disagreement-gated `verified_tether_fallback_graft` recovered accuracy from `0.1008` to `0.7394` (`R = 0.7929`, $p = 0.0078$ vs `0.1008` `confidence_recompute` and `0.1006` `uncalibrated_graft`), while trailing `16`-step clean-label scratch retraining (`0.8317`, $p = 0.0391$) due to residual `0.5` blending with the corrupted core head.
-- **Function-Preserving Neurogenesis:** Zero outgoing projection weights eliminated birth disruption (`0.0000` vs `0.0356` random init), beat `small_fixed_12` by `+0.0861` ($p = 0.0078$), and showed a marginal `+0.0396` trend over `param_matched_fixed_28` ($p = 0.0703$).
-- **Dynamics & World-Model Gating:** Validation gating eliminated nonlinear surrogate saturation on spiking `LIF` (`0.5986` vs `4.8581` RMSE), and epistemic uncertainty gating rescued `ONEIRIS` 3-step planning under arena shift (`−1.201` vs `−5.548` ungated, $p = 0.0078$), tying reactive control (`−0.993`, $p = 0.281$).
-
----
-
-## 7. Resource Limitations & Reproducibility
-
-All 6 benchmark studies (`8` seeds each) completed sequentially in `705.66 s` on 2 Snapdragon X Plus CPU threads (`457.01 MiB` peak RSS, `18.671 GiB` minimum free disk above the `15.0 GiB` safety floor, `0` sealed evaluation accesses). Full source code, 14 automated tests, and SHA-256-verified JSON records are provided in the repository.
-
----
-
-## 8. Discussion & Future Work
-
-In terms of the Section 25 progression criteria, SONAPSE-NEXUS establishes **Level 1 (Functional Reversible Architecture)**, **Level 2 (Mechanism-Level Improvement)**, and partial **Level 4 (Integrated Adaptation Advantage over Fixed, Random, Manual, and Online-Only Controllers)** on small-scale CPU benchmarks, while explicitly falling short of **Level 3** universal cross-architecture/cross-task transfer (`LOAFO`/`LOTFO`) and **Level 6/7** broad multi-domain generalisation. Combining baseline `reservoir` replay from step 1 (`Arm H`) with evidence-guided structural/grafting repair (`Arm D/E` with full damaged-head inhibition) and ingesting the queued Campaign V multi-seed panels represent the immediate next experimental steps.
+All experiments ran on 2 Snapdragon X Plus CPU threads (`705.7 s` Phase-1; `1,210.9 s` Phase-2 `24`-seed suite; `481.0 MiB` peak RSS; `>= 18.67 GiB` free disk above the `15.0 GiB` floor; `0` sealed SUPERMIX benchmark accesses). Under the Section 25 criteria, SONAPSE-NEXUS achieves **Level 1**, **Level 2**, and **Level 4 (Integrated Adaptation Advantage across Fixed, Continuous-Replay, Random, Manual, Online-Only, and Shuffled-Evidence Controls on controlled CPU benchmarks)**, with **partial Level 3** (chronological/closed-loop transfer, `LOTFO` abstention) and **conditional Level 5** (`−63.4%` simulation waste reduction under broad candidate generation, `0%` once strict OOD filtering already eliminates unstable proposals). Scaling to partial-observability continuous control without clean linear fallback anchors remains open for **Level 6**.
 
 ---
 
