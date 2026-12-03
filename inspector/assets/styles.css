@@ -8,6 +8,7 @@
   --ok: #34d399;
   --reject: #f87171;
   --warn: #fbbf24;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {

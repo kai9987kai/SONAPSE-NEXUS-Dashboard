@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="nexus-session-token" content="__NEXUS_SESSION_TOKEN__" />
+  <title>SONAPSE-NEXUS Research Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SONAPSE-NEXUS Research Dashboard</h1>
+      <p class="subtitle">Local, read-only view of benchmark evidence, upstream NEXUS records &amp; guarded experiment runs (127.0.0.1 only)</p>
+    </div>
+    <div class="status-pills" id="statusPills" aria-live="polite"></div>
+  </header>
+
+  <main class="tabs">
+    <div class="tablist" focusgroup="tablist nomemory" aria-label="Dashboard sections">
+      <button type="button" id="tab-overview" aria-selected="true" focusgroupstart>Overview &amp; Runs</button>
+      <button type="button" id="tab-results">Benchmark Results</button>
+      <button type="button" id="tab-evidence">Upstream Evidence</button>
+      <button type="button" id="tab-inspector">Connectome Inspector</button>
+    </div>
+
+    <div class="panels">
+      <div role="tabpanel" aria-labelledby="tab-overview" id="panel-overview">
+        <div class="panel-body grid">
+          <section class="card span-2">
+            <h2>Guarded experiment runner</h2>
+            <p class="hint">One job at a time (<code>max_concurrent_experiments = 1</code>). Launch is refused if free disk &lt; 15 GiB or upstream <code>PAUSE_REQUESTED</code> is set. Jobs run at below-normal priority with 2 BLAS threads.</p>
+            <div id="jobButtons" class="job-buttons"></div>
+            <div class="job-status" id="jobStatus" role="status"></div>
+            <pre class="log" id="jobLog" tabindex="0" aria-label="Job output log">No job started in this session.</pre>
+          </section>
+          <section class="card">
+            <h2>System &amp; safety</h2>
+            <dl class="kv" id="systemKv"></dl>
+          </section>
+          <section class="card span-3">
+            <h2>Headline statistical results (Holm-corrected families)</h2>
+            <div id="headlines" class="headlines"><p class="hint">Loading…</p></div>
+          </section>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-results" id="panel-results" hidden="until-found">
+        <div class="panel-body results-layout">
+          <nav class="card file-list" aria-label="Benchmark artifacts">
+            <h2>Artifacts</h2>
+            <ul id="fileList"></ul>
+          </nav>
+          <section class="card" id="resultView" aria-live="polite">
+            <p class="hint">Select a benchmark artifact to view its summaries, paired contrasts and charts.</p>
+          </section>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-evidence" id="panel-evidence" hidden="until-found">
+        <div class="panel-body">
+          <section class="card">
+            <h2>Ingested upstream evidence records</h2>
+            <div class="filters">
+              <label>Search <input type="search" id="evSearch" placeholder="mechanism, project, failure…" /></label>
+              <label>Tier
+                <select id="evTier"><option value="">All</option></select>
+              </label>
+              <label>Outcome
+                <select id="evOutcome"><option value="">All</option></select>
+              </label>
+              <span id="evCount" class="hint"></span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="evCaption">
+              <table id="evTable">
+                <caption id="evCaption">Verbatim upstream records (effects in native units, higher = better direction)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="id" aria-description="Sortable">Experiment</button></th>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="project" aria-description="Sortable">Project</button></th>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="mechanism" aria-description="Sortable">Mechanism</button></th>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="failure_type" aria-description="Sortable">Failure type</button></th>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="unit" aria-description="Sortable">Unit</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="evTable" command="--sort" data-key="effect" aria-description="Sortable">Effect</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="evTable" command="--sort" data-key="se" aria-description="Sortable">SE</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="evTable" command="--sort" data-key="n_seeds" aria-description="Sortable">Seeds</button></th>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="tier" aria-description="Sortable">Tier</button></th>
+                    <th scope="col"><button type="button" commandfor="evTable" command="--sort" data-key="outcome" aria-description="Sortable">Outcome</button></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="visually-hidden" role="status" id="sortStatus"></p>
+          </section>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-inspector" id="panel-inspector" hidden="until-found">
+        <div class="panel-body">
+          <section class="card">
+            <h2>Connectome &amp; governor provenance inspector</h2>
+            <p class="hint">Shows the latest run telemetry bundle (<code>inspector/assets/latest_telemetry.js</code>). Run the smoke lifecycle job to refresh it, then reload this tab. <a href="/inspector/" target="_blank" rel="noopener">Open in new window</a>.</p>
+            <iframe id="inspectorFrame" title="SONAPSE-NEXUS Connectome Inspector" loading="lazy" data-src="/inspector/"></iframe>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/dashboard.js" type="module"></script>
+</body>
+</html>

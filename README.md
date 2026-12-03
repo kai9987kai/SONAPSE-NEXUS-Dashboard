@@ -39,6 +39,7 @@ nexus-agent benchmark --protocol hybrid_confirmatory_24 --seeds 1001..1024
 nexus-agent benchmark --protocol sensorimotor_cross_substrate --seeds 2001..2024
 nexus-agent benchmark --protocol auxiliary_fidelity_sweep --seeds 2001..2024
 nexus-agent inspect --run-id latest
+nexus-agent gui --port 8790
 ```
 
 ## Research Documentation

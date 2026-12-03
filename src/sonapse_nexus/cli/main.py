@@ -359,6 +359,18 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gui(args: argparse.Namespace) -> int:
+    from sonapse_nexus.gui.server import serve_dashboard
+
+    serve_dashboard(
+        repo_root=Path(args.repo_root),
+        upstream_root=Path(args.upstream),
+        port=int(args.port),
+        open_browser=not bool(args.no_browser),
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="nexus-agent", description="SONAPSE-NEXUS Research CLI")
     sub = p.add_subparsers(dest="command", required=True)
@@ -456,6 +468,13 @@ def build_parser() -> argparse.ArgumentParser:
     s_rp = sub.add_parser("report")
     s_rp.add_argument("--benchmark-dir", default="reports/benchmarks")
     s_rp.set_defaults(func=cmd_report)
+
+    s_gui = sub.add_parser("gui", help="Start the local SONAPSE-NEXUS research dashboard (127.0.0.1)")
+    s_gui.add_argument("--port", type=int, default=8790)
+    s_gui.add_argument("--upstream", default=str(DEFAULT_UPSTREAM))
+    s_gui.add_argument("--repo-root", default=".")
+    s_gui.add_argument("--no-browser", action="store_true")
+    s_gui.set_defaults(func=cmd_gui)
 
     return p
 
