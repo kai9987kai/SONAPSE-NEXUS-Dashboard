@@ -102,6 +102,7 @@ def run_lifecycle_arm(
     replay_upgrade_strategy: str = "reservoir",
     inhibit_corrupted_core: bool = True,
     preloaded_records: Optional[List[Any]] = None,
+    save_checkpoint_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Executes one complete lifecycle experiment for a single benchmark arm and seed."""
     mode = ARM_TO_MODE.get(arm, arm)
@@ -366,6 +367,12 @@ def run_lifecycle_arm(
         }
     )
     ledger.check_safety(parameter_count=agent.parameter_count())
+
+    if save_checkpoint_dir is not None:
+        save_checkpoint_dir = Path(save_checkpoint_dir)
+        save_checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        agent.save_checkpoint(save_checkpoint_dir, tag="best")
+        torch.save(agent.state_dict(), save_checkpoint_dir / "model_state_dict.pt")
 
     return {
         "arm": arm,

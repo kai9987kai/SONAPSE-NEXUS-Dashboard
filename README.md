@@ -2,7 +2,8 @@
 
 **Programme:** Next-generation synthesis of `SONAPSE-central` and `SUPERMIX-central`  
 **Upstream Empirical Store (Read-Only):** `C:/Users/kai99/Desktop/kjk` (`nexus_research` v0.1.0)  
-**CLI Entrypoint:** `nexus-agent` (non-colliding with upstream `nexus` CLI)
+**CLI Entrypoint:** `nexus-agent` (non-colliding with upstream `nexus` CLI)  
+**Released Checkpoints (Hugging Face):** https://huggingface.co/Kai9987kai/SONAPSE-NEXUS
 
 ## Central Scientific Question
 

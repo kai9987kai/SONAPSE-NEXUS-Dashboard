@@ -89,6 +89,7 @@ def run_sensorimotor_arm(
     max_memory_floats: int = 512,
     max_adaptation_steps: int = 84,
     preloaded_records: Optional[List[Any]] = None,
+    save_checkpoint_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Runs one 3-task + common-mode motor lesion lifecycle on PartialObsSensorimotorLifecycleEnv."""
     limits = ResourceLimits(
@@ -301,6 +302,12 @@ def run_sensorimotor_arm(
 
     tx_records = tx_manager.ledger_records
     wasted = sum((t.validation.adaptation_steps_spent if t.validation else 0) for t in tx_records if t.rolled_back)
+
+    if save_checkpoint_dir is not None:
+        save_checkpoint_dir = Path(save_checkpoint_dir)
+        save_checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        agent.save_checkpoint(save_checkpoint_dir, tag="best")
+        torch.save(agent.state_dict(), save_checkpoint_dir / "model_state_dict.pt")
 
     return {
         "arm": arm_label,
