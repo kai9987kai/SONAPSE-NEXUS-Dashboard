@@ -12,6 +12,8 @@ artifacts/checkpoints/*.safetensors
 artifacts/checkpoints/*.npz
 artifacts/runs/*/snapshots/
 reports/runs/
+reports/gui/
+reports/release/
 reports/benchmarks/seven_arm_lifecycle_results.json
 *.npz
 *.pt
